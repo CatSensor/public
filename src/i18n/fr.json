@@ -1,35 +1,534 @@
 {
   "meta": {
-    "title": "CatSensor | Suivi quotidien de la santé de votre chat",
-    "description": "CatSensor aide les propriétaires à suivre le poids, la composition corporelle et les tendances de santé de leur chat au quotidien."
+    "title": "CatSensor | Le bilan de santé de votre chat, à chaque repas",
+    "description": "CatSensor pèse votre chat et suit sa composition corporelle à chaque repas, pour rendre visibles les changements entre deux visites chez le vétérinaire."
   },
-  "cookie": {
-    "eyebrow": "Votre vie privée",
-    "title": "Paramètres de confidentialité",
-    "body": "Nous utilisons un stockage nécessaire dans votre navigateur pour mémoriser vos préférences. Avec votre permission, Google Analytics nous aide à comprendre l'utilisation du site. L'analytique reste désactivée tant que vous ne l'autorisez pas.",
-    "localStorageNote": "Votre choix est conservé uniquement dans ce navigateur. ",
-    "link": "politique de confidentialité.",
-    "refuse": "Refuser les facultatifs",
-    "customize": "Personnaliser",
-    "accept": "Tout accepter",
-    "openSettings": "Ouvrir les paramètres de confidentialité",
-    "dialogEyebrow": "Préférences de témoins",
-    "dialogTitle": "Choisissez ce que vous autorisez",
-    "dialogBody": "Sélectionnez séparément chaque finalité facultative. Le stockage nécessaire ne peut pas être désactivé, car il mémorise vos choix de confidentialité et de langue.",
-    "close": "Fermer les paramètres de confidentialité",
-    "alwaysActive": "Toujours actif",
-    "optional": "Facultatif",
-    "changeNote": "Vous pouvez rouvrir ces paramètres en tout temps avec le bouton de témoin en bas à gauche. Consultez notre ",
-    "save": "Enregistrer mes choix",
-    "categories": {
-      "necessary": {
-        "title": "Préférences nécessaires",
-        "description": "Conserve vos choix de langue et de confidentialité dans localStorage afin que le site fonctionne comme prévu. Ces données restent dans votre navigateur."
+  "nav": {
+    "skip": "Aller au contenu",
+    "label": "Navigation principale",
+    "home": "CatSensor, accueil",
+    "links": [
+      {
+        "label": "Le problème",
+        "hash": "#problem"
       },
-      "analytics": {
-        "title": "Analytique",
-        "description": "Autorise Google Analytics (G-ZFBCVKM1V1) à mesurer les pages vues et l'utilisation du site. Google peut créer des témoins analytiques et traiter des données techniques d'utilisation."
+      {
+        "label": "La différence",
+        "hash": "#difference"
+      },
+      {
+        "label": "La station",
+        "hash": "#station"
+      },
+      {
+        "label": "Notre histoire",
+        "hash": "#story"
       }
+    ],
+    "locale": "English",
+    "localeAria": "Lire ce site en anglais",
+    "menu": "Menu",
+    "close": "Fermer",
+    "follow": "Suivre le développement",
+    "contact": "Contact"
+  },
+  "hero": {
+    "meta": "Suivi de santé féline, à la maison",
+    "lead": "Ce n'est pas une gamelle.",
+    "strong": "C'est son bilan de santé, à chaque repas.",
+    "body": "CatSensor pèse votre chat et suit sa composition corporelle pendant qu'il mange, pour rendre visibles les changements qu'il cache.",
+    "primary": "Suivre le développement",
+    "secondary": "Lire l'histoire",
+    "example": "Écran d'exemple, valeurs illustratives"
+  },
+  "phone": {
+    "meta": "Mochi · aujourd'hui",
+    "weight": "4,62",
+    "status": "dans sa plage habituelle",
+    "chartLabel": "Poids de Mochi sur 30 jours, stable dans sa plage habituelle",
+    "readings": [
+      {
+        "label": "Hydratation",
+        "value": "64 %"
+      },
+      {
+        "label": "Masse musculaire",
+        "value": "38 %"
+      },
+      {
+        "label": "Masse grasse",
+        "value": "21 %"
+      }
+    ],
+    "floatWeight": "Poids",
+    "floatWeightValue": "4,62 kg",
+    "floatMeal": "07:42 · repas du matin",
+    "floatMealTitle": "Mesure enregistrée"
+  },
+  "chart": {
+    "start": "il y a 30 jours",
+    "end": "aujourd'hui"
+  },
+  "problem": {
+    "label": "01 · le problème",
+    "lead": "Un chat malade ressemble à",
+    "strong": "un chat qui va bien",
+    "hidden": {
+      "title": "Souffrance silencieuse",
+      "body": "Les chats masquent instinctivement la maladie, un réflexe de survie. Quand vous remarquez qu'il y a un problème, il est souvent déjà sérieux."
+    },
+    "weekLabel": "À l'œil, la semaine de Mochi",
+    "week": [
+      {
+        "day": "lundi",
+        "note": "Mange normalement"
+      },
+      {
+        "day": "mardi",
+        "note": "Joue, dort au soleil"
+      },
+      {
+        "day": "mercredi",
+        "note": "Mange normalement"
+      },
+      {
+        "day": "jeudi",
+        "note": "Rien à signaler"
+      }
+    ],
+    "measured": {
+      "meta": "La même semaine, mesurée",
+      "figure": "−0,26",
+      "unit": "kg en 4 jours",
+      "note": "sous sa plage habituelle depuis lundi",
+      "chartLabel": "Poids stable pendant 26 jours, puis en baisse de 0,26 kg en 4 jours, sous la plage habituelle",
+      "caption": "Exemple illustratif"
+    },
+    "noData": {
+      "title": "Aucune donnée à domicile",
+      "body": "Entre deux visites chez le vétérinaire, rien ne permet de suivre objectivement son poids et sa composition corporelle."
+    },
+    "cost": {
+      "title": "Des surprises coûteuses",
+      "body": "Un problème découvert tard peut entraîner des soins plus complexes et plus coûteux. Un historique donne du contexte au vétérinaire."
+    }
+  },
+  "idea": {
+    "label": "02 · l'idée",
+    "lead": "Il mange tous les jours.",
+    "strong": "Autant que chaque repas compte.",
+    "hours": [
+      "00 h",
+      "06 h",
+      "12 h",
+      "18 h",
+      "24 h"
+    ],
+    "meals": [
+      {
+        "meta": "07:42 · repas du matin",
+        "title": "Mochi mange",
+        "body": "Il monte sur la station comme tous les jours. Aucun entraînement, aucune étape de plus."
+      },
+      {
+        "meta": "12:15 · repas du midi",
+        "title": "La station mesure",
+        "body": "Son poids, son hydratation, sa masse musculaire et sa masse grasse, le temps d'un repas."
+      },
+      {
+        "meta": "18:30 · repas du soir",
+        "title": "Vous voyez la tendance",
+        "body": "L'application compare chaque mesure à sa plage habituelle et vous signale ce qui en sort."
+      }
+    ]
+  },
+  "difference": {
+    "label": "03 · la différence",
+    "lead": "Un distributeur compte les croquettes.",
+    "strong": "CatSensor mesure le chat.",
+    "feeder": {
+      "meta": "Un distributeur connecté",
+      "title": "S'occupe de la nourriture",
+      "items": [
+        "Compte les portions",
+        "Programme les horaires",
+        "Surveille le réservoir"
+      ]
+    },
+    "catsensor": {
+      "meta": "CatSensor",
+      "title": "S'occupe du chat",
+      "items": [
+        {
+          "text": "Pèse votre chat à chaque repas",
+          "value": "4,62 kg"
+        },
+        {
+          "text": "Suit son hydratation",
+          "value": "64 %"
+        },
+        {
+          "text": "Suit sa masse musculaire et sa masse grasse",
+          "value": "38 % · 21 %"
+        },
+        {
+          "text": "Signale ce qui sort de sa plage habituelle",
+          "value": ""
+        },
+        {
+          "text": "Prépare un rapport pour le vétérinaire",
+          "value": ""
+        }
+      ],
+      "caption": "Valeurs d'exemple"
+    }
+  },
+  "station": {
+    "label": "04 · la station",
+    "lead": "Une balance de précision et des capteurs,",
+    "strong": "cachés sous son bol",
+    "slotLabel": "Emplacement réservé à la photo de la station",
+    "parts": [
+      {
+        "title": "Il monte dessus naturellement",
+        "body": "La station s'intègre à sa routine d'alimentation. Il ne s'en rend même pas compte."
+      },
+      {
+        "title": "Elle le pèse",
+        "body": "À chaque repas, sans manipulation."
+      },
+      {
+        "title": "Elle lit sa composition corporelle",
+        "body": "La bio-impédance mesure la résistance électrique pour suivre l'hydratation, la masse musculaire et la masse grasse."
+      }
+    ]
+  },
+  "vet": {
+    "label": "05 · pour le vétérinaire",
+    "lead": "Arrivez au rendez-vous",
+    "strong": "avec des données, pas des impressions",
+    "body": "Exportez l'historique complet en un clic : des courbes sur 30 jours, 90 jours et sur l'année.",
+    "periods": [
+      {
+        "meta": "30 jours",
+        "body": "Ce qui a changé récemment"
+      },
+      {
+        "meta": "90 jours",
+        "body": "La tendance de fond"
+      },
+      {
+        "meta": "1 an",
+        "body": "Ce qui est normal pour votre chat, pas seulement une moyenne"
+      }
+    ],
+    "report": {
+      "title": "Rapport de suivi · Mochi",
+      "period": "90 derniers jours",
+      "chartLabel": "Poids sur la période, stable dans sa plage habituelle",
+      "head": [
+        "Indicateur",
+        "Moyenne",
+        "Plage habituelle"
+      ],
+      "rows": [
+        [
+          "Poids",
+          "4,61 kg",
+          "4,52 à 4,70 kg"
+        ],
+        [
+          "Hydratation",
+          "64 %",
+          "61 à 67 %"
+        ],
+        [
+          "Masse musculaire",
+          "38 %",
+          "36 à 40 %"
+        ]
+      ],
+      "caption": "Exemple illustratif. Outil de suivi du bien-être, ne pose aucun diagnostic."
+    }
+  },
+  "story": {
+    "label": "06 · notre histoire",
+    "lead": "Tout a commencé",
+    "strong": "dans un cours au Cégep de Sorel-Tracy",
+    "body": "William Beaudin et Samuel Courchesne s'associent pendant le cours de Développement de système. Avant de construire quoi que ce soit, ils vont poser la question à ceux qui savent.",
+    "survey": {
+      "meta": "février 2026",
+      "numeral": "≈ 100",
+      "title": "répondants au sondage",
+      "body": "Et des entrevues avec des vétérinaires, des propriétaires de chats et des spécialistes de la bio-impédance."
+    },
+    "award": {
+      "meta": "14 mai 2026",
+      "numeral": "1re",
+      "title": "place, Startup Phase 2 Validation",
+      "body": "La feuille de route passe à l'étape matérielle."
+    },
+    "hardware": {
+      "meta": "été 2026",
+      "title": "Développement du dispositif"
+    },
+    "support": "Avec l'appui du HUB du Cégep de Sorel-Tracy et de la Fondation du Cégep de Sorel-Tracy",
+    "more": "Lire toute notre histoire",
+    "golf": {
+      "meta": "juin 2026",
+      "title": "Classique de golf de la Fondation du Cégep",
+      "body": "CatSensor est présenté aux partenaires de la Fondation, et les fonds amassés soutiennent le HUB et ses projets d'innovation."
+    }
+  },
+  "partners": {
+    "label": "07 · nos partenaires",
+    "lead": "Construit avec l'appui",
+    "strong": "des organisations qui nous entourent",
+    "body": "CatSensor évolue avec des partenaires juridiques, académiques et entrepreneuriaux qui nous aident à avancer sur de meilleures bases.",
+    "items": [
+      {
+        "key": "cegepst",
+        "name": "Cégep de Sorel-Tracy"
+      },
+      {
+        "key": "hub",
+        "name": "HUB du Cégep de Sorel-Tracy"
+      },
+      {
+        "key": "tonequipier",
+        "name": "Ton Équipier"
+      },
+      {
+        "key": "leviat",
+        "name": "Leviat Legal"
+      }
+    ],
+    "newTab": "s'ouvre dans un nouvel onglet",
+    "logoAlt": "Logo de {name}"
+  },
+  "next": {
+    "label": "08 · la suite",
+    "lead": "CatSensor est en développement.",
+    "strong": "Vous pouvez en faire partie.",
+    "access": {
+      "title": "Accès anticipé",
+      "body": "Soyez parmi les premiers à savoir que votre chat va bien."
+    },
+    "support": {
+      "title": "Soutenir le projet",
+      "body": "Un don passe par notre formulaire Zeffy et peut donner droit à un reçu fiscal d'environ 25 %.",
+      "fieldsLead": "Pour obtenir le reçu, indiquez dans le formulaire",
+      "fields": [
+        {
+          "field": "Don dédié pour",
+          "value": "HUB"
+        },
+        {
+          "field": "Durée de l'engagement",
+          "value": "1 an (don unique)"
+        },
+        {
+          "field": "Commentaires",
+          "value": "Bourse entrepreneuriale Parcours Startup - CatSensor"
+        }
+      ],
+      "foot": "Zeffy propose ensuite une contribution facultative au moment du paiement.",
+      "button": "Faire un don avec Zeffy",
+      "newTab": "s'ouvre dans un nouvel onglet"
+    }
+  },
+  "form": {
+    "label": "Votre adresse courriel",
+    "placeholder": "vous{'@'}exemple.ca",
+    "button": "Obtenir l'accès anticipé",
+    "loading": "Inscription en cours",
+    "error": "Entrez une adresse courriel valide",
+    "submitError": "L'inscription n'a pas abouti. Veuillez réessayer.",
+    "successTitle": "Vous êtes sur la liste",
+    "successBody": "Nous vous écrirons dès que CatSensor sera prêt à être expédié.",
+    "position": "inscription n° {n}",
+    "privacyLead": "Aucun spam, jamais",
+    "privacyLink": "Politique de confidentialité"
+  },
+  "contact": {
+    "meta": {
+      "title": "Nous contacter | CatSensor",
+      "description": "Écrivez à l'équipe CatSensor pour une question, un partenariat ou une demande des médias."
+    },
+    "head": {
+      "meta": "Nous contacter",
+      "lead": "Une question, un partenariat, une idée.",
+      "strong": "Écrivez-nous.",
+      "body": "Nous lisons chaque message et vous répondons par courriel, à l'adresse que vous indiquez."
+    },
+    "form": {
+      "title": "Votre message",
+      "name": "Votre nom",
+      "email": "Votre adresse courriel",
+      "emailPlaceholder": "vous{'@'}exemple.ca",
+      "subject": "Sujet",
+      "subjects": [
+        "Question générale",
+        "Partenariat",
+        "Médias",
+        "Vétérinaire ou refuge",
+        "Autre"
+      ],
+      "message": "Message",
+      "messagePlaceholder": "Dites-nous en quoi nous pouvons vous aider",
+      "required": "Remplissez ce champ",
+      "invalidEmail": "Entrez une adresse courriel valide",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours",
+      "submitError": "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à contact{'@'}catsensor.ca.",
+      "successTitle": "Message envoyé",
+      "successBody": "Merci. Nous vous répondrons à l'adresse indiquée.",
+      "mailtoTitle": "Votre logiciel de courriel s'est ouvert",
+      "mailtoBody": "Votre message y est prêt. Envoyez-le pour qu'il nous parvienne.",
+      "another": "Écrire un autre message",
+      "privacyLead": "Nous utilisons ces renseignements uniquement pour répondre à votre message.",
+      "privacyLink": "Politique de confidentialité"
+    },
+    "direct": {
+      "title": "Écrire directement",
+      "rows": [
+        {
+          "meta": "général",
+          "value": "contact@catsensor.ca"
+        },
+        {
+          "meta": "confidentialité",
+          "value": "privacy@catsensor.ca"
+        }
+      ],
+      "regionMeta": "région",
+      "region": "Québec, Canada"
+    },
+    "partner": {
+      "title": "Devenir partenaire",
+      "body": "Refuge, clinique vétérinaire ou organisation : nous cherchons des partenaires pour valider CatSensor sur des cas réels.",
+      "link": "Voir nos partenaires"
+    }
+  },
+  "footer": {
+    "notice": "CatSensor est un outil de suivi du bien-être en développement. Il ne pose aucun diagnostic et ne remplace pas les conseils ou les soins d'un vétérinaire.",
+    "label": "Pied de page",
+    "about": "À propos de nous",
+    "contact": "Nous contacter",
+    "privacy": "Politique de confidentialité",
+    "cookies": "Paramètres des témoins"
+  },
+  "about": {
+    "meta": {
+      "title": "À propos de CatSensor | Notre équipe et notre mission",
+      "description": "Découvrez l'équipe CatSensor, notre mission pour le suivi de la santé féline et les étapes qui ont mené au développement de notre prototype."
+    },
+    "head": {
+      "meta": "À propos de nous",
+      "lead": "CatSensor est né d'une idée simple.",
+      "strong": "Rendre visibles les changements qui se cachent dans sa routine.",
+      "body": "Notre équipe réunit le développement logiciel, l'IoT et une attention particulière au bien-être animal pour aider les propriétaires à mieux comprendre leur chat, sans perturber ses habitudes."
+    },
+    "team": {
+      "label": "01 · l'équipe",
+      "lead": "Deux cofondateurs,",
+      "strong": "un même objectif",
+      "members": [
+        {
+          "name": "Samuel Courchesne",
+          "role": "Cofondateur",
+          "bio": "Samuel développe la partie logicielle embarquée de notre prototype, assure l'intégration IoT de CatSensor et prend également en charge le portail de paiement.",
+          "quote": "Je suis déterminé et passionné. Ma vision pour CatSensor me pousse à aller plus loin. Je veux contribuer à créer un outil fiable qui aide les propriétaires à mieux comprendre la santé de leur chat."
+        },
+        {
+          "name": "William Beaudin",
+          "role": "Cofondateur",
+          "bio": "William s'occupe de la partie technique et des relations publiques pour faire avancer CatSensor côté produit et sur le terrain.",
+          "quote": "J'ai envie de bâtir quelque chose de simple, fiable et réellement utile pour les propriétaires de chats. Chaque étape nous rapproche d'un CatSensor qui s'intègre naturellement à leur quotidien."
+        }
+      ]
+    },
+    "approach": {
+      "label": "02 · notre façon de faire",
+      "lead": "Un outil discret,",
+      "strong": "réellement utile au quotidien",
+      "description": "Nous construisons CatSensor pour rendre les premiers signaux de santé simples, visibles et actionnables à la maison.",
+      "details": "Notre travail réunit développement, validation terrain et écoute des propriétaires de chats. Chaque étape est pensée pour créer un outil discret, compréhensible et réellement utile au quotidien.",
+      "principles": [
+        {
+          "meta": "simple",
+          "body": "Aucun entraînement pour le chat, aucune étape de plus pour vous."
+        },
+        {
+          "meta": "discret",
+          "body": "La mesure se fait pendant le repas, sans changer ses habitudes."
+        },
+        {
+          "meta": "fiable",
+          "body": "Validé avec des vétérinaires et des propriétaires de chats."
+        }
+      ]
+    },
+    "timeline": {
+      "label": "03 · chronologie",
+      "lead": "De l'idée",
+      "strong": "au prototype",
+      "body": "Les étapes clés qui ont structuré la naissance de CatSensor en 2026.",
+      "proofDefaultLabel": "Voir la preuve",
+      "newTab": "s'ouvre dans un nouvel onglet",
+      "items": [
+        {
+          "period": "Février 2026",
+          "title": "Association et validation terrain",
+          "summary": "William et Samuel s'associent pendant le cours de Développement de Système et identifient la problématique à l'origine de CatSensor.",
+          "details": [
+            "Entrevues avec des vétérinaires, des propriétaires de chats et des professionnels du milieu de la bio-impédance.",
+            "Validation quantitative via un sondage d'environ 100 répondants.",
+            "Les résultats confirment la pertinence du besoin et orientent les priorités produit."
+          ]
+        },
+        {
+          "period": "14 mai 2026",
+          "title": "1re place, Startup Phase 2 Validation",
+          "summary": "William et Samuel remportent la première place au Projet Startup Phase 2 - Validation avec CatSensor.",
+          "details": [
+            "Reconnaissance officielle de la qualité de la validation et du potentiel du projet.",
+            "Accélération de la feuille de route pour passer à l'étape matérielle."
+          ],
+          "proofUrl": "https://www.linkedin.com/posts/hubcst_cegepsoreltracy-hubcst-parcoursstartup-activity-7461512242224865280-jZRo?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD5S4a4BBvvxBlOBgyt16n31XRQ09lCCibc",
+          "proofLabel": "Publication"
+        },
+        {
+          "period": "Juin 2026",
+          "title": "Visibilité et collecte de fonds au tournoi de golf",
+          "summary": "CatSensor a été mis de l'avant lors de la Classique de golf Beauchemin, Fleury, Beauvillier et Aubé-Kubé grâce à l'appui de la Fondation du Cégep de Sorel-Tracy et de ses partenaires.",
+          "details": [
+            "Genevieve Menard de Descartes Systems Group a contribué à faire rayonner le projet pendant l'événement.",
+            "L'espace de gratitude de la Fondation a permis d'y envoyer les stagiaires William Beaudin et Samuel Courchesne.",
+            "Les fonds amassés servent à soutenir le HUB et des projets d'innovation comme CatSensor, gagnant du Bloc Validation du Parcours Startup."
+          ],
+          "proofUrl": "https://www.facebook.com/share/p/1DCTe6zKcu/",
+          "proofLabel": "Publication"
+        },
+        {
+          "period": "Été 2026",
+          "title": "Développement matériel",
+          "summary": "L'été est consacré au développement du dispositif et de la partie matériel.",
+          "details": [
+            "Conception et itérations techniques en prévision de l'intégration à l'automne.",
+            "Préparation des bases pour la phase suivante du produit."
+          ]
+        }
+      ]
+    },
+    "partners": {
+      "label": "04 · nos partenaires"
+    },
+    "close": {
+      "title": "Suivez la suite",
+      "body": "Inscrivez-vous à l'accès anticipé ou soutenez le projet pendant son développement.",
+      "primary": "Obtenir l'accès anticipé",
+      "secondary": "Soutenir le projet"
     }
   },
   "privacy": {
@@ -37,14 +536,10 @@
       "title": "Politique de confidentialité | CatSensor",
       "description": "Consultez la façon dont CatSensor gère la confidentialité, les préférences de langue et les informations de liste d'attente."
     },
-    "header": {
-      "backHome": "Retour à l'accueil"
-    },
     "hero": {
-      "eyebrow": "Politique de confidentialité",
-      "titleStart": "Une confidentialité claire,",
-      "titleAccent": "un suivi minimal,",
-      "titleEnd": "une protection élevée par défaut.",
+      "meta": "Politique de confidentialité",
+      "lead": "Une confidentialité claire.",
+      "strong": "Un suivi minimal, une protection élevée par défaut.",
       "subtitle": "Conçue selon les attentes de la Loi 25 au Québec",
       "description": "Cette politique explique quelles informations CatSensor collecte, pourquoi elles sont collectées et comment les utilisateurs au Québec et au Canada peuvent demander l'accès, la correction ou la suppression de leurs données conformément à la Loi 25."
     },
@@ -122,8 +617,9 @@
       }
     ],
     "commitments": {
-      "eyebrow": "Loi 25",
-      "title": "Comment ce site applique la confidentialité par défaut.",
+      "label": "Loi 25",
+      "lead": "Comment ce site applique",
+      "strong": "la confidentialité par défaut",
       "description": "Cette page est rédigée en langage clair et accessible directement depuis le site. Les outils de suivi non essentiels sont désactivés par défaut et Google Analytics reste inactif tant que l'utilisateur n'a pas accepté.",
       "items": [
         {
@@ -141,352 +637,32 @@
       ]
     }
   },
-  "about": {
-    "meta": {
-      "title": "À propos de CatSensor | Notre équipe et notre mission",
-      "description": "Découvrez l'équipe CatSensor, notre mission pour le suivi de la santé féline et les étapes qui ont mené au développement de notre prototype."
-    },
-    "header": {
-      "backHome": "Retour à l'accueil"
-    },
-    "intro": {
-      "eyebrow": "À propos de nous",
-      "title": "À propos de nous.",
-      "description": "CatSensor est né d'une idée simple : rendre visibles les changements qui se cachent dans la routine quotidienne. Notre équipe réunit le développement, l'IoT et une attention particulière au bien-être animal pour aider les propriétaires à mieux comprendre leur chat, sans perturber ses habitudes."
-    },
-    "workplace": {
-      "title": "Notre façon de faire",
-      "description": "Nous construisons CatSensor pour rendre les premiers signaux de santé simples, visibles et actionnables à la maison.",
-      "details": "Notre travail réunit développement, validation terrain et écoute des propriétaires de chats. Chaque étape est pensée pour créer un outil discret, compréhensible et réellement utile au quotidien."
-    },
-    "timeline": {
-      "eyebrow": "Chronologie",
-      "title": "De l'idée au prototype.",
-      "description": "Les étapes clés qui ont structuré la naissance de CatSensor en 2026.",
-      "proofDefaultLabel": "Voir la preuve",
-      "items": [
-        {
-          "period": "Février 2026",
-          "title": "Association et validation terrain",
-          "summary": "William et Samuel s'associent pendant le cours de Développement de Système et identifient la problématique à l'origine de CatSensor.",
-          "details": [
-            "Entrevues avec des vétérinaires, des propriétaires de chats et des professionnels du milieu de la bio-impédance.",
-            "Validation quantitative via un sondage d'environ 100 répondants.",
-            "Les résultats confirment la pertinence du besoin et orientent les priorités produit."
-          ]
-        },
-        {
-          "period": "14 mai 2026",
-          "title": "1re place - Startup Phase 2 Validation",
-          "summary": "William et Samuel remportent la première place au Projet Startup Phase 2 - Validation avec CatSensor.",
-          "image": "/images/us/winner.webp",
-          "details": [
-            "Reconnaissance officielle de la qualité de la validation et du potentiel du projet.",
-            "Accélération de la feuille de route pour passer à l'étape matérielle."
-          ],
-          "proofUrl": "https://www.linkedin.com/posts/hubcst_cegepsoreltracy-hubcst-parcoursstartup-activity-7461512242224865280-jZRo?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD5S4a4BBvvxBlOBgyt16n31XRQ09lCCibc",
-          "proofLabel": "Publication"
-        },
-        {
-          "period": "Juin 2026",
-          "title": "Visibilité et collecte de fonds au tournoi de golf",
-          "summary": "CatSensor a été mis de l'avant lors de la Classique de golf Beauchemin, Fleury, Beauvillier et Aubé-Kubé grâce à l'appui de la Fondation du Cégep de Sorel-Tracy et de ses partenaires.",
-          "image": "/images/us/golf.webp",
-          "details": [
-            "Genevieve Menard de Descartes Systems Group a contribué à faire rayonner le projet pendant l'événement.",
-            "L'espace de gratitude de la Fondation a permis d'y envoyer les stagiaires William Beaudin et Samuel Courchesne.",
-            "Les fonds amassés servent à soutenir le HUB et des projets d'innovation comme CatSensor, gagnant du Bloc Validation du Parcours Startup."
-          ],
-          "proofUrl": "https://www.facebook.com/share/p/1DCTe6zKcu/",
-          "proofLabel": "Publication"
-        },
-        {
-          "period": "Été 2026",
-          "title": "Développement matériel",
-          "summary": "L'été est consacré au développement du dispositif et de la partie matériel.",
-          "details": [
-            "Conception et itérations techniques en prévision de l'intégration à l'automne.",
-            "Préparation des bases pour la phase suivante du produit."
-          ]
-        },
-        {
-          "period": "20 juillet 2026",
-          "title": "Partenariat avec le Refuge animalier Pierre-De Saurel",
-          "summary": "Le Service animalier Pierre-De Saurel et régions (SAPDSR) accepte de collaborer avec CatSensor dans le cadre d'un échange de données sur les chats.",
-          "details": [
-            "Cette collaboration aidera CatSensor à mieux comprendre les réalités vécues par les refuges et à poursuivre la validation de sa solution à partir de données concrètes.",
-            "L'objectif est d'accélérer le développement d'outils de suivi de la santé féline fondés sur des données fiables et longitudinales.",
-            "Le partenariat a été rendu possible grâce à l'accompagnement du HUB du Cégep de Sorel-Tracy et de Jean-Philippe Hébert."
-          ],
-          "proofUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7485098188832415745",
-          "proofLabel": "Publication"
-        }
-      ]
-    },
-    "team": {
-      "eyebrow": "À propos de nous",
-      "title": "Nos créateurs",
-      "description": "Nous construisons CatSensor pour rendre les premiers signaux de santé simples, visibles et actionnables à la maison.",
-      "members": [
-        {
-          "name": "Samuel Courchesne",
-          "shortName": "Samuel Courchesne",
-          "role": "Cofondateur",
-          "bio": "Samuel développe la partie logicielle embarquée de notre prototype, assure l'intégration IoT de CatSensor et prend également en charge le portail de paiement.",
-          "quote": "Je suis déterminé et passionné. Ma vision pour CatSensor me pousse à aller plus loin. Je veux contribuer à créer un outil fiable qui aide les propriétaires à mieux comprendre la santé de leur chat."
-        },
-        {
-          "name": "William Beaudin",
-          "shortName": "William Beaudin",
-          "role": "Cofondateur",
-          "bio": "William s'occupe de la partie technique et des relations publiques pour faire avancer CatSensor côté produit et sur le terrain.",
-          "quote": "J'ai envie de bâtir quelque chose de simple, fiable et réellement utile pour les propriétaires de chats. Chaque étape nous rapproche d'un CatSensor qui s'intègre naturellement à leur quotidien."
-        }
-      ]
-    },
-    "story": {
-      "eyebrow": "L'équipe derrière",
-      "brandLead": "CAT",
-      "brandTail": "SENSOR",
-      "imageAltTall": "William et Samuel présentent CatSensor",
-      "imageAltWilliam": "William Beaudin, cofondateur de CatSensor",
-      "imageAltSamuel": "Samuel Courchesne, cofondateur de CatSensor",
-      "imageAltTop": "William et Samuel avec leur prix pour CatSensor",
-      "imageAltBottom": "William et Samuel présentent CatSensor devant un public",
-      "imageAltOutdoor": "L'équipe CatSensor lors d'un événement extérieur",
-      "missionLabel": "Notre mission",
-      "missionTitle": "La santé de votre chat, avant tout.",
-      "missionBody": "Né d'une passion profonde pour le bien-être animal, CatSensor réunit vétérinaire, ingénierie et design pour détecter plus tôt les signaux qui comptent.",
-      "approachLabel": "Notre approche",
-      "approachTitle": "Simple, discrète et fiable.",
-      "approachBody": "Chaque décision est guidée par une seule question : est-ce que cela facilite la vie du chat et de son humain ? Si la réponse est non, on recommence."
+  "cookie": {
+    "eyebrow": "Votre vie privée",
+    "title": "Paramètres de confidentialité",
+    "body": "Nous utilisons un stockage nécessaire dans votre navigateur pour mémoriser vos préférences. Avec votre permission, Google Analytics nous aide à comprendre l'utilisation du site. L'analytique reste désactivée tant que vous ne l'autorisez pas.",
+    "localStorageNote": "Votre choix est conservé uniquement dans ce navigateur. ",
+    "link": "politique de confidentialité.",
+    "refuse": "Refuser les facultatifs",
+    "customize": "Personnaliser",
+    "accept": "Tout accepter",
+    "dialogEyebrow": "Préférences de témoins",
+    "dialogTitle": "Choisissez ce que vous autorisez",
+    "dialogBody": "Sélectionnez séparément chaque finalité facultative. Le stockage nécessaire ne peut pas être désactivé, car il mémorise vos choix de confidentialité et de langue.",
+    "close": "Fermer les paramètres de confidentialité",
+    "alwaysActive": "Toujours actif",
+    "optional": "Facultatif",
+    "changeNote": "Vous pouvez rouvrir ces paramètres en tout temps avec le lien « Paramètres des témoins » au bas de chaque page. Consultez notre ",
+    "save": "Enregistrer mes choix",
+    "categories": {
+      "necessary": {
+        "title": "Préférences nécessaires",
+        "description": "Conserve vos choix de langue et de confidentialité dans localStorage afin que le site fonctionne comme prévu. Ces données restent dans votre navigateur."
+      },
+      "analytics": {
+        "title": "Analytique",
+        "description": "Autorise Google Analytics (G-ZFBCVKM1V1) à mesurer les pages vues et l'utilisation du site. Google peut créer des témoins analytiques et traiter des données techniques d'utilisation."
+      }
     }
-  },
-  "nav": {
-    "links": [
-      {
-        "label": "Pourquoi CatSensor",
-        "href": "#problem"
-      },
-      {
-        "label": "Fonctionnement",
-        "href": "#how"
-      },
-      {
-        "label": "Fonctionnalités",
-        "href": "#features"
-      },
-      {
-        "label": "Nous soutenir",
-        "href": "#donation"
-      },
-      {
-        "label": "À propos de nous",
-        "href": "/about"
-      }
-    ],
-    "preorder": "Précommander",
-    "localeButton": "EN",
-    "localeAria": "Changer la langue vers anglais"
-  },
-  "hero": {
-    "titleStart": "Sachez quand votre chat",
-    "titleAccent": "ne va pas bien",
-    "titleEnd": "avant qu'il ne soit trop tard.",
-    "description": "CatSensor suit chaque jour le poids et la composition corporelle de votre chat - automatiquement, à la maison, sans effort.",
-    "primaryCta": "Précommander maintenant",
-    "secondaryCta": "Voir le fonctionnement"
-  },
-  "problem": {
-    "eyebrow": "Le problème",
-    "titleStart": "Les chats cachent leur douleur.",
-    "titleEnd": "Vous ne devriez pas avoir à deviner.",
-    "description": "Les changements subtils peuvent être difficiles à remarquer entre les visites vétérinaires. Un suivi régulier aide à rendre les tendances visibles.",
-    "items": [
-      {
-        "number": "01 -",
-        "title": "Souffrance silencieuse",
-        "body": "Les chats masquent instinctivement la maladie - un réflexe de survie. Quand vous remarquez qu'il y a un problème, il est souvent déjà sérieux.",
-        "stat": "Les premiers changements peuvent être difficiles à voir"
-      },
-      {
-        "number": "02 -",
-        "title": "Mauvaises surprises coûteuses",
-        "body": "Les problèmes découverts tardivement peuvent entraîner des soins plus complexes et plus coûteux. Un historique aide à donner du contexte au vétérinaire.",
-        "stat": "Davantage de contexte avant la consultation"
-      },
-      {
-        "number": "03 -",
-        "title": "Aucune donnée à domicile",
-        "body": "Entre les visites vétérinaires, il est difficile de suivre objectivement les tendances de poids et de composition corporelle de votre chat.",
-        "stat": "Un historique continu entre les visites"
-      }
-    ]
-  },
-  "how": {
-    "eyebrow": "Fonctionnement",
-    "titleStart": "Suivi passif.",
-    "titleEnd": "Informations utiles.",
-    "steps": [
-      {
-        "title": "Le chat monte dessus naturellement",
-        "body": "La station d'alimentation sert aussi de balance de précision. Chaque repas devient un contrôle de santé automatique - sans entraînement, sans friction, sans étape supplémentaire."
-      },
-      {
-        "title": "Analyse par bio-impédance",
-        "body": "Des capteurs intégrés mesurent la résistance électrique pour estimer et suivre les tendances de composition corporelle, notamment l'hydratation, la masse musculaire et la masse grasse."
-      },
-      {
-        "title": "Les infos dans votre poche",
-        "body": "L'application compagnon affiche les tendances quotidiennes, signale les anomalies et génère des rapports prêts pour le vétérinaire que vous pouvez partager directement."
-      }
-    ],
-    "monitor": {
-      "title": "Mochi - Aujourd'hui",
-      "weight": "Poids",
-      "hydration": "Hydratation",
-      "muscle": "Muscle"
-    }
-  },
-  "features": {
-    "eyebrow": "Fonctionnalités",
-    "titleStart": "Tout ce que votre vétérinaire",
-    "titleEnd": "aimerait que vous ayez.",
-    "description": "Un historique continu de santé construit à partir de la routine quotidienne de votre chat.",
-    "items": [
-      {
-        "title": "Détection précoce",
-        "description": "Suivez les changements de poids et de composition corporelle dans le temps. Recevez une alerte lorsque les tendances mesurées évoluent.",
-        "icon": "clock"
-      },
-      {
-        "title": "Tendances de santé",
-        "description": "Suivez des courbes sur 30 jours, 90 jours et sur l'année. Comprenez ce qui est normal pour votre chat, pas seulement une moyenne.",
-        "icon": "trend"
-      },
-      {
-        "title": "Rapports prêts pour le vétérinaire",
-        "description": "Exportez en un clic l'historique complet de santé. Arrivez au rendez-vous avec des données, pas seulement une description des symptômes.",
-        "icon": "report"
-      },
-      {
-        "title": "Usage quotidien sans effort",
-        "description": "Aucun entraînement requis. CatSensor s'intègre à la routine d'alimentation existante de votre chat - il ne s'en rend même pas compte.",
-        "icon": "routine"
-      }
-    ],
-    "disclaimer": "CatSensor est un outil de suivi du bien-être en développement. Il ne pose aucun diagnostic et ne remplace pas les conseils ou les soins d'un vétérinaire."
-  },
-  "partners": {
-    "eyebrow": "Nos partenaires",
-    "title": "Construit avec l'appui des organisations qui nous entourent.",
-    "description": "CatSensor évolue avec des partenaires juridiques, académiques et entrepreneuriaux qui nous aident à avancer plus vite sur de meilleures bases.",
-    "items": [
-      {
-        "key": "cegepst",
-        "name": "Cégep de Sorel-Tracy"
-      },
-      {
-        "key": "colosse",
-        "name": "Colosse"
-      },
-      {
-        "key": "sapdsr",
-        "name": "Service animalier Pierre-De Saurel et régions"
-      },
-      {
-        "key": "tonequipier",
-        "name": "Ton Équipier"
-      },
-      {
-        "key": "hub",
-        "name": "Hub"
-      },
-      {
-        "key": "leviat",
-        "name": "Leviat Legal"
-      }
-    ]
-  },
-  "donation": {
-    "eyebrow": "Nous soutenir",
-    "title": "Aidez-nous à faire avancer CatSensor.",
-    "description": "Si vous souhaitez soutenir CatSensor, vous pouvez faire votre don via notre formulaire Zeffy. Si vous voulez recevoir un reçu fiscal d'environ 25% de votre don, utilisez les informations ci-dessous en remplissant le formulaire.",
-    "primaryCta": "Faire un don avec Zeffy",
-    "secondaryNote": "Paiement sécurisé via Zeffy",
-    "instructionsEyebrow": "Instructions commandite",
-    "instructionsLead": "Dans le formulaire, utilisez les champs suivants :",
-    "steps": [
-      {
-        "field": "Don dédié pour : *",
-        "value": "HUB"
-      },
-      {
-        "field": "Durée de l'engagement du don ou de la commandite",
-        "value": "1 an (don unique)"
-      },
-      {
-        "field": "Commentaires ou autres informations",
-        "value": "Bourse entrepreneuriale Parcours Startup - CatSensor"
-      }
-    ],
-    "instructionsFoot": "Le donateur peut ensuite choisir d'ajouter, ou non, une contribution à Zeffy au moment du paiement."
-  },
-  "cta": {
-    "eyebrow": "Accès anticipé",
-    "titleStart": "Soyez parmi les premiers à savoir",
-    "titleEnd": "que votre chat va bien.",
-    "description": "Inscrivez-vous à la file d'attente pour recevoir des nouvelles du lancement de CatSensor et faire partie des premiers à l'essayer.",
-    "visualEyebrow": "L'application CatSensor arrive bientôt",
-    "visualTitle": "Le suivi de votre chat, à portée de main.",
-    "visualDescription": "L'application sera disponible au lancement. Inscrivez-vous pour être parmi les premiers à la découvrir.",
-    "visualAlt": "Aperçu de l'application CatSensor dans un téléphone",
-    "form": {
-      "placeholder": "votre{'@'}email.com",
-      "button": "Obtenir l'accès anticipé",
-      "loading": "Inscription",
-      "error": "Veuillez entrer un email valide.",
-      "submitError": "Nous n'avons pas pu compléter votre inscription. Veuillez réessayer.",
-      "successTitle": "Vous êtes sur la liste.",
-      "successBody": "Nous vous contacterons dès que CatSensor sera prêt à être expédié.",
-      "successFoot": "Accès anticipé confirmé",
-      "privacyLead": "Aucun spam, jamais.",
-      "privacyLink": "Politique de confidentialité"
-    }
-  },
-  "footer": {
-    "brandHome": "CatSensor - Retour à l'accueil",
-    "navigationLabel": "Navigation du pied de page",
-    "legalLabel": "Liens légaux",
-    "tagline": "Un suivi discret pour rendre les tendances de santé de votre chat plus visibles, au quotidien.",
-    "columns": [
-      {
-        "title": "Découvrir",
-        "links": [
-          { "label": "Pourquoi CatSensor", "href": "#problem" },
-          { "label": "Fonctionnement", "href": "#how" },
-          { "label": "Fonctionnalités", "href": "#features" }
-        ]
-      },
-      {
-        "title": "Le projet",
-        "links": [
-          { "label": "Nous soutenir", "href": "#donation" },
-          { "label": "À propos de nous", "href": "about" },
-          { "label": "Nous contacter", "href": "mailto:contact@catsensor.ca" }
-        ]
-      },
-      {
-        "title": "En toute clarté",
-        "links": [
-          { "label": "Politique de confidentialité", "href": "privacy" }
-        ],
-        "description": "CatSensor est un outil de suivi en développement. Il ne remplace pas l'avis d'un professionnel vétérinaire."
-      }
-    ],
-    "legalLinks": [
-      { "label": "Politique de confidentialité", "href": "privacy" },
-      { "label": "Nous contacter", "href": "mailto:contact@catsensor.ca" }
-    ]
   }
 }

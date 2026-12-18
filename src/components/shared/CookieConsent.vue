@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute } from 'vue-router'
 
+import { OPEN_CONSENT_EVENT } from '@/components/shared/consentEvents'
 import { useConsent } from '@/modules/consent'
 import { buildPagePath, type SeoRouteMeta } from '@/router/route'
 
@@ -13,8 +14,7 @@ const dialog = ref<HTMLDialogElement | null>(null)
 const draftChoices = ref<Record<string, boolean>>({})
 
 const showBanner = computed(() => consent.isReady.value && !consent.hasDecision.value)
-const showSettingsButton = computed(() => consent.isReady.value && consent.hasDecision.value)
-const privacyRoute = computed(() => buildPagePath('privacy', ((route.meta as SeoRouteMeta).locale ?? 'fr')))
+const privacyRoute = computed(() => buildPagePath('privacy', (route.meta as Partial<SeoRouteMeta>).locale ?? 'fr'))
 
 async function openSettings() {
   draftChoices.value = { ...consent.choices.value }
@@ -40,186 +40,115 @@ function refuseOptional() {
   consent.refuseOptional()
   closeSettings()
 }
+
+onMounted(() => window.addEventListener(OPEN_CONSENT_EVENT, openSettings))
+onBeforeUnmount(() => window.removeEventListener(OPEN_CONSENT_EVENT, openSettings))
 </script>
 
 <template>
-  <Transition
-    enter-active-class="transition duration-300 ease-out motion-reduce:transition-none"
-    enter-from-class="translate-y-4 opacity-0"
-    enter-to-class="translate-y-0 opacity-100"
-    leave-active-class="transition duration-200 ease-in motion-reduce:transition-none"
-    leave-from-class="translate-y-0 opacity-100"
-    leave-to-class="translate-y-4 opacity-0"
-  >
-    <aside
-      v-if="showBanner"
-      class="fixed inset-x-4 bottom-4 z-[120] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[460px]"
-      aria-live="polite"
-      :aria-label="t('cookie.title')"
-    >
-      <div class="rounded-[10px] border border-black/10 bg-[oklch(98.5%_0.003_90_/_0.98)] p-5 shadow-[0_18px_48px_rgba(0,0,0,0.16)] backdrop-blur-[18px] sm:p-6">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.13em] text-[oklch(44%_0.095_158)]">
-          {{ t('cookie.eyebrow') }}
-        </p>
-        <h2 class="mt-2 text-[20px] font-semibold tracking-[-0.025em] text-[oklch(13%_0.01_240)]">
-          {{ t('cookie.title') }}
-        </h2>
-        <p class="mt-2 text-[14px] leading-[1.65] font-light text-[oklch(40%_0.01_240)]">
-          {{ t('cookie.body') }}
-        </p>
-        <p class="mt-2 text-[12px] leading-[1.55] text-[oklch(48%_0.01_240)]">
-          {{ t('cookie.localStorageNote') }}
-          <RouterLink :to="privacyRoute" class="font-medium text-[oklch(38%_0.095_158)] underline decoration-black/20 underline-offset-2">
-            {{ t('cookie.link') }}
-          </RouterLink>
-        </p>
-
-        <div class="mt-5 grid gap-2 sm:grid-cols-3">
-          <button type="button" class="cookie-choice-button" @click="refuseOptional">
-            {{ t('cookie.refuse') }}
-          </button>
-          <button type="button" class="cookie-choice-button" @click="openSettings">
-            {{ t('cookie.customize') }}
-          </button>
-          <button type="button" class="cookie-choice-button" @click="acceptAll">
-            {{ t('cookie.accept') }}
-          </button>
-        </div>
+  <Transition name="consent">
+    <aside v-if="showBanner" class="c-float consent-banner" aria-live="polite" :aria-label="t('cookie.title')">
+      <span class="c-meta">{{ t('cookie.eyebrow') }}</span>
+      <h2 class="c-title consent-title">{{ t('cookie.title') }}</h2>
+      <p class="c-body consent-text">{{ t('cookie.body') }}</p>
+      <p class="c-caption consent-note">
+        {{ t('cookie.localStorageNote') }}
+        <RouterLink :to="privacyRoute" class="c-link">{{ t('cookie.link') }}</RouterLink>
+      </p>
+      <div class="consent-actions">
+        <button type="button" class="c-btn c-btn-sm" @click="refuseOptional">{{ t('cookie.refuse') }}</button>
+        <button type="button" class="c-btn c-btn-sm" @click="openSettings">{{ t('cookie.customize') }}</button>
+        <button type="button" class="c-btn c-btn-sm" @click="acceptAll">{{ t('cookie.accept') }}</button>
       </div>
     </aside>
   </Transition>
 
-  <Transition
-    enter-active-class="transition duration-200 ease-out motion-reduce:transition-none"
-    enter-from-class="scale-90 opacity-0"
-    enter-to-class="scale-100 opacity-100"
-  >
-    <button
-      v-if="showSettingsButton"
-      type="button"
-      class="fixed bottom-4 left-4 z-[110] grid size-12 place-items-center rounded-full border border-black/10 bg-white text-[oklch(30%_0.055_158)] shadow-[0_10px_28px_rgba(0,0,0,0.14)] transition hover:-translate-y-0.5 hover:border-[oklch(44%_0.095_158)] hover:text-[oklch(44%_0.095_158)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[oklch(44%_0.095_158)] motion-reduce:transition-none sm:bottom-6 sm:left-6"
-      :aria-label="t('cookie.openSettings')"
-      :title="t('cookie.openSettings')"
-      @click="openSettings"
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M20.4 13.2A8.5 8.5 0 1 1 10.8 3.6a4 4 0 0 0 4.8 4.8 4 4 0 0 0 4.8 4.8Z" />
-        <circle cx="8.2" cy="13.2" r="1" fill="currentColor" stroke="none" />
-        <circle cx="12.6" cy="17" r="1" fill="currentColor" stroke="none" />
-        <circle cx="7.4" cy="8.4" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    </button>
-  </Transition>
-
-  <dialog
-    ref="dialog"
-    class="m-auto h-[calc(100dvh-32px)] max-h-[760px] w-[min(620px,calc(100vw-32px))] overflow-hidden rounded-[12px] border border-black/10 bg-[oklch(98.5%_0.003_90)] p-0 text-[oklch(13%_0.01_240)] shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop:bg-black/45 sm:h-auto sm:max-h-[min(760px,calc(100dvh-32px))]"
-    :aria-labelledby="'cookie-settings-title'"
-    @cancel="closeSettings"
-  >
-    <form method="dialog" class="flex h-full min-h-0 max-h-[min(760px,calc(100dvh-32px))] flex-col overflow-hidden" @submit.prevent="saveChoices">
-      <div class="flex shrink-0 items-start justify-between gap-6 border-b border-black/8 px-5 py-5 sm:px-7 sm:py-6">
+  <dialog ref="dialog" class="consent-dialog" aria-labelledby="cookie-settings-title" @cancel="closeSettings">
+    <form method="dialog" class="consent-form" @submit.prevent="saveChoices">
+      <div class="consent-head">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.13em] text-[oklch(44%_0.095_158)]">
-            {{ t('cookie.dialogEyebrow') }}
-          </p>
-          <h2 id="cookie-settings-title" class="mt-2 text-[24px] font-semibold tracking-[-0.035em]">
-            {{ t('cookie.dialogTitle') }}
-          </h2>
-          <p class="mt-2 max-w-[50ch] text-[14px] leading-[1.6] font-light text-[oklch(42%_0.01_240)]">
-            {{ t('cookie.dialogBody') }}
-          </p>
+          <span class="c-meta">{{ t('cookie.dialogEyebrow') }}</span>
+          <h2 id="cookie-settings-title" class="c-title consent-title">{{ t('cookie.dialogTitle') }}</h2>
+          <p class="c-body consent-text">{{ t('cookie.dialogBody') }}</p>
         </div>
-        <button
-          type="button"
-          class="grid size-11 shrink-0 place-items-center rounded-full border border-black/10 bg-white text-xl leading-none transition hover:border-black/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(44%_0.095_158)]"
-          :aria-label="t('cookie.close')"
-          @click="closeSettings"
-        >
-          <span aria-hidden="true">×</span>
+        <button type="button" class="c-btn c-btn-sm" :aria-label="t('cookie.close')" @click="closeSettings">
+          {{ t('nav.close') }}
         </button>
       </div>
 
-      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
-        <div class="space-y-3">
-          <label
-            v-for="category in consent.categories"
-            :key="category.id"
-            class="flex cursor-pointer items-start gap-4 rounded-[8px] border border-black/9 bg-white p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[oklch(44%_0.095_158)] sm:p-5"
-            :class="category.required ? 'cursor-default' : ''"
-          >
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-2">
-                <span class="text-[16px] font-semibold tracking-[-0.015em]">{{ t(category.titleKey) }}</span>
-                <span class="rounded-full bg-[oklch(93%_0.02_150)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[oklch(35%_0.075_158)]">
-                  {{ category.required ? t('cookie.alwaysActive') : t('cookie.optional') }}
-                </span>
-              </span>
-              <span :id="`cookie-category-${category.id}`" class="mt-1.5 block text-[13px] leading-[1.6] font-light text-[oklch(44%_0.01_240)]">
-                {{ t(category.descriptionKey) }}
-              </span>
+      <div class="consent-body">
+        <label v-for="category in consent.categories" :key="category.id" :class="['c-tile', 'consent-category', { 'is-required': category.required }]">
+          <span class="consent-category-copy">
+            <span class="consent-category-title">
+              {{ t(category.titleKey) }}
+              <span class="c-meta">{{ category.required ? t('cookie.alwaysActive') : t('cookie.optional') }}</span>
             </span>
-            <input
-              v-model="draftChoices[category.id]"
-              type="checkbox"
-              class="mt-1 size-5 shrink-0 accent-[oklch(44%_0.095_158)] focus-visible:outline-none"
-              :disabled="category.required"
-              :aria-describedby="`cookie-category-${category.id}`"
-            />
-          </label>
-        </div>
-
-        <p class="mt-5 text-[12px] leading-[1.6] text-[oklch(48%_0.01_240)]">
+            <span :id="`cookie-category-${category.id}`" class="c-caption">{{ t(category.descriptionKey) }}</span>
+          </span>
+          <input
+            v-model="draftChoices[category.id]"
+            type="checkbox"
+            class="consent-check"
+            :disabled="category.required"
+            :aria-describedby="`cookie-category-${category.id}`"
+          />
+        </label>
+        <p class="c-caption">
           {{ t('cookie.changeNote') }}
-          <RouterLink :to="privacyRoute" class="font-medium text-[oklch(38%_0.095_158)] underline decoration-black/20 underline-offset-2" @click="closeSettings">
-            {{ t('cookie.link') }}
-          </RouterLink>
+          <RouterLink :to="privacyRoute" class="c-link" @click="closeSettings">{{ t('cookie.link') }}</RouterLink>
         </p>
       </div>
 
-      <div class="grid shrink-0 gap-2 border-t border-black/8 bg-white/70 px-5 py-4 sm:grid-cols-3 sm:px-7 sm:py-5">
-        <button type="button" class="cookie-choice-button" @click="refuseOptional">
-          {{ t('cookie.refuse') }}
-        </button>
-        <button type="submit" class="cookie-choice-button">
-          {{ t('cookie.save') }}
-        </button>
-        <button type="button" class="cookie-choice-button" @click="acceptAll">
-          {{ t('cookie.accept') }}
-        </button>
+      <div class="consent-actions consent-foot">
+        <button type="button" class="c-btn c-btn-sm" @click="refuseOptional">{{ t('cookie.refuse') }}</button>
+        <button type="submit" class="c-btn c-btn-sm">{{ t('cookie.save') }}</button>
+        <button type="button" class="c-btn c-btn-sm" @click="acceptAll">{{ t('cookie.accept') }}</button>
       </div>
     </form>
   </dialog>
 </template>
 
 <style scoped>
-.cookie-choice-button {
-  min-height: 44px;
-  border: 1px solid color-mix(in oklch, black 14%, transparent);
-  border-radius: 6px;
-  background: white;
-  padding: 0.65rem 0.8rem;
-  color: oklch(20% 0.01 240);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
-  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+.consent-banner {
+  position: fixed;
+  left: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 120;
+  width: min(460px, calc(100vw - 2 * var(--space-6)));
+  padding: var(--space-6);
 }
+.consent-title { margin-top: var(--space-2); }
+.consent-text { margin-top: var(--space-2); font-size: 15px; }
+.consent-note { margin-top: var(--space-2); }
+.consent-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.consent-actions .c-btn { flex: 1 1 auto; }
 
-.cookie-choice-button:hover {
-  border-color: oklch(44% 0.095 158);
-  color: oklch(35% 0.095 158);
-  background: oklch(98% 0.01 150);
+.consent-enter-active, .consent-leave-active { transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+.consent-enter-from, .consent-leave-to { opacity: 0; transform: translateY(8px); }
+
+.consent-dialog {
+  width: min(620px, calc(100vw - 32px));
+  max-height: min(760px, calc(100dvh - 32px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-card);
 }
+.consent-dialog::backdrop { background: rgba(5, 8, 11, 0.4); }
+.consent-form { display: flex; flex-direction: column; max-height: min(760px, calc(100dvh - 32px)); }
+.consent-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-6); padding: var(--card-pad) var(--card-pad) var(--space-6); border-bottom: 1px solid var(--line); }
+.consent-body { display: flex; flex-direction: column; gap: var(--space-3); min-height: 0; overflow-y: auto; padding: var(--space-6) var(--card-pad); }
+.consent-category { display: flex; align-items: flex-start; gap: var(--space-4); cursor: pointer; }
+.consent-category.is-required { cursor: default; }
+.consent-category-copy { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
+.consent-category-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); font-weight: 600; }
+.consent-check { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--fg); }
+.consent-foot { margin-top: 0; padding: var(--space-4) var(--card-pad) var(--card-pad); border-top: 1px solid var(--line); }
 
-.cookie-choice-button:focus-visible {
-  outline: 2px solid oklch(44% 0.095 158);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cookie-choice-button {
-    transition: none;
-  }
+@media (max-width: 600px) {
+  .consent-banner { left: var(--space-4); right: var(--space-4); bottom: var(--space-4); width: auto; }
 }
 </style>

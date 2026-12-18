@@ -9,9 +9,11 @@ const pages = [
   { file: 'index.html', lang: 'fr', canonical: 'https://catsensor.ca/' },
   { file: 'about/index.html', lang: 'fr', canonical: 'https://catsensor.ca/about/' },
   { file: 'privacy/index.html', lang: 'fr', canonical: 'https://catsensor.ca/privacy/' },
+  { file: 'contact/index.html', lang: 'fr', canonical: 'https://catsensor.ca/contact/' },
   { file: 'en/index.html', lang: 'en', canonical: 'https://catsensor.ca/en/' },
   { file: 'en/about/index.html', lang: 'en', canonical: 'https://catsensor.ca/en/about/' },
   { file: 'en/privacy/index.html', lang: 'en', canonical: 'https://catsensor.ca/en/privacy/' },
+  { file: 'en/contact/index.html', lang: 'en', canonical: 'https://catsensor.ca/en/contact/' },
 ]
 
 const errors = []

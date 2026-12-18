@@ -16,10 +16,7 @@ export function useLocale() {
 
   async function toggleLocale() {
     const currentRouteMeta = route.meta as SeoRouteMeta
-    const routeName = typeof route.name === 'string' ? route.name : ''
-    const currentPage: LocalizedPageId = routeName.startsWith('about-')
-      ? 'about'
-      : (currentRouteMeta.pageId ?? 'home')
+    const currentPage: LocalizedPageId = currentRouteMeta.pageId ?? 'home'
     const nextLocale = getAlternateLocale(locale.value)
 
     await router.push({

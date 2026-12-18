@@ -1,0 +1,81 @@
+/*
+ * CatSensor design system, version 5.
+ * Source: the "CatSensor design system" artifact (project/tokens.json).
+ * Change a value here, never in a component.
+ */
+:root {
+  /* colour */
+  --bg: #f3f4ef;
+  --surface: #ffffff;
+  --surface-raised: #fbfaf8;
+  --mint: #e5f8e8;
+  --forest: #0b2a1c;
+  --on-forest: #f3f7f4;
+  --on-forest-2: #a9c4b3;
+  --line: rgba(5, 8, 11, 0.08);
+  --line-on-forest: rgba(243, 247, 244, 0.14);
+  --line-strong: #7d8a80;
+  --fg: #05080b;
+  --fg-2: #50565a;
+  --fg-3: #646a6e;
+  --on-fg: #ffffff;
+  --surface-hover: #e7e9e4;
+  --primary-hover: #1c2622;
+  --signal: #12623e;
+  --signal-on-forest: #7fdca0;
+  --amber: #a84c14;
+
+  /* type */
+  --font-sans: Figtree, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* shadow: floating elements only */
+  --shadow-card: 0 1px 2px rgba(5, 8, 11, 0.04), 0 12px 32px rgba(5, 8, 11, 0.06);
+
+  /* motion: one curve */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 150ms;
+
+  /* layout, derived for smaller screens */
+  --canvas: 1280px;
+  --page-margin: var(--space-10);
+  --card-pad: var(--space-10);
+  --hero-pad: var(--space-16);
+  --chapter-gap: var(--space-24);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --page-margin: var(--space-6);
+    --card-pad: var(--space-8);
+    --hero-pad: var(--space-10);
+    --chapter-gap: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-margin: var(--space-4);
+    --card-pad: var(--space-6);
+    --hero-pad: var(--space-6);
+    --chapter-gap: var(--space-16);
+  }
+}

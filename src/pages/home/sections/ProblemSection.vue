@@ -2,41 +2,72 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import type { ProblemItem } from '@/pages/home/content'
+import ChapterHead from '@/components/ds/ChapterHead.vue'
+import WeightChart from '@/components/ds/WeightChart.vue'
+
+type Day = { day: string; note: string }
 
 const { t, tm } = useI18n()
-const problemItems = computed(() => tm('problem.items') as ProblemItem[])
+const week = computed(() => tm('problem.week') as Day[])
 </script>
 
 <template>
-  <section id="problem" class="bg-[oklch(96%_0.028_150)] px-4 py-16 sm:px-7 md:px-14 md:py-28">
-    <div class="mx-auto max-w-[1320px]">
-      <span data-aos="fade-up" class="mb-4 block text-[11px] font-semibold uppercase tracking-[0.13em] text-[oklch(44%_0.095_158)]">
-        {{ t('problem.eyebrow') }}
-      </span>
-      <h2 data-aos="fade-up" data-aos-delay="80" class="mb-[18px] text-[clamp(30px,3.5vw,50px)] leading-[1.1] font-semibold tracking-[-0.035em]">
-        {{ t('problem.titleStart') }}<br />{{ t('problem.titleEnd') }}
-      </h2>
-      <p data-aos="fade-up" data-aos-delay="160" class="max-w-[520px] text-[15px] leading-[1.7] font-light text-[oklch(48%_0.008_240)] sm:text-[17px]">
-        {{ t('problem.description') }}
-      </p>
+  <section id="problem" class="ch" aria-labelledby="problem-title">
+    <ChapterHead id="problem-title" :label="t('problem.label')" :lead="t('problem.lead')" :strong="t('problem.strong')" />
+    <div class="c-grid">
+      <div v-reveal class="c-card c-forest c-span-5 c-stack hidden-card">
+        <div>
+          <h3 class="c-title">{{ t('problem.hidden.title') }}</h3>
+          <p class="c-body hidden-body">{{ t('problem.hidden.body') }}</p>
+        </div>
+        <div>
+          <span class="c-meta">{{ t('problem.weekLabel') }}</span>
+          <ul class="seen">
+            <li v-for="item in week" :key="item.day">
+              <span class="c-meta">{{ item.day }}</span>
+              <span>{{ item.note }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-      <div class="mt-12 grid gap-px border border-[oklch(88%_0.04_150)] md:mt-16 md:grid-cols-3">
-        <article
-          v-for="(item, index) in problemItems"
-          :key="item.title"
-          data-aos="fade-up"
-          :data-aos-delay="index === 0 ? 0 : index === 1 ? 160 : 240"
-          class="bg-[oklch(96%_0.028_150)] px-5 py-8 hover:bg-[oklch(93%_0.038_150)] sm:px-7 md:px-9 md:py-10"
-        >
-          <div class="mb-5 text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-[oklch(44%_0.095_158)] opacity-70">
-            {{ item.number }}
+      <div v-reveal class="c-card c-span-7">
+        <div class="c-chart-head is-out">
+          <div>
+            <span class="c-meta">{{ t('problem.measured.meta') }}</span>
+            <div class="c-figure measured-figure">{{ t('problem.measured.figure') }}<small>{{ t('problem.measured.unit') }}</small></div>
           </div>
-          <h3 class="mb-3 text-lg font-medium tracking-[-0.015em]">{{ item.title }}</h3>
-          <p class="text-sm leading-[1.7] font-light text-[oklch(48%_0.008_240)]">{{ item.body }}</p>
-          <span class="mt-5 block text-xs font-semibold tracking-[0.04em] text-[oklch(66%_0.075_155)]">{{ item.stat }}</span>
-        </article>
+          <span class="c-meta">{{ t('problem.measured.note') }}</span>
+        </div>
+        <WeightChart series="drift" :width="620" :height="320" :label="t('problem.measured.chartLabel')" />
+        <p class="c-caption chart-caption">{{ t('problem.measured.caption') }}</p>
+      </div>
+
+      <div v-reveal class="c-card c-span-6">
+        <h3 class="c-title">{{ t('problem.noData.title') }}</h3>
+        <p class="c-body card-body">{{ t('problem.noData.body') }}</p>
+      </div>
+      <div v-reveal class="c-card c-mint c-span-6">
+        <h3 class="c-title">{{ t('problem.cost.title') }}</h3>
+        <p class="c-body card-body">{{ t('problem.cost.body') }}</p>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.hidden-card { gap: 48px; }
+.hidden-body { margin-top: var(--space-3); font-size: 19px; }
+.seen { margin-top: var(--space-3); }
+.seen li {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  padding: 10px 0;
+  border-top: 1px solid var(--line-on-forest);
+  font-size: 15px;
+  color: var(--on-forest);
+}
+.measured-figure { margin-top: var(--space-2); }
+.chart-caption { margin-top: var(--space-4); }
+.card-body { margin-top: var(--space-2); }
+</style>

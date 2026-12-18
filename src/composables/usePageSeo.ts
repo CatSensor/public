@@ -74,7 +74,7 @@ export function usePageSeo() {
             ]
           : []),
         {
-          '@type': seoMeta.value.pageId === 'about' ? 'AboutPage' : 'WebPage',
+          '@type': seoMeta.value.pageId === 'about' ? 'AboutPage' : seoMeta.value.pageId === 'contact' ? 'ContactPage' : 'WebPage',
           '@id': `${canonicalUrl.value}#webpage`,
           url: canonicalUrl.value,
           name: title.value,

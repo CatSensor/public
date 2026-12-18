@@ -1,12 +1,12 @@
 import { ViteSSG } from 'vite-ssg'
 import App from '@/App.vue'
-import 'aos/dist/aos.css'
 import '@/styles/app.css'
 import { getLocaleFromPath, i18n, persistLocale, syncDocumentLanguage, type AppLocale } from '@/i18n'
 import { routes, scrollBehavior, type SeoRouteMeta } from '@/router/route'
 import { createGoogleAnalytics } from '@/modules/analytics/googleAnalytics'
 import { consentConfig } from '@/modules/consent/config'
 import { createConsentModule } from '@/modules/consent'
+import { vReveal } from '@/composables/vReveal'
 
 function applyRouteLocale(path: string, meta: Partial<SeoRouteMeta>) {
   const locale = (meta.locale ?? getLocaleFromPath(path)) as AppLocale
@@ -17,6 +17,7 @@ function applyRouteLocale(path: string, meta: Partial<SeoRouteMeta>) {
 
 export const createApp = ViteSSG(App, { routes, scrollBehavior }, ({ app, router }) => {
   app.use(i18n)
+  app.directive('reveal', vReveal)
 
   const googleAnalytics = createGoogleAnalytics('G-ZFBCVKM1V1')
   app.use(createConsentModule({

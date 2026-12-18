@@ -1,97 +1,86 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
 
-import { productImages } from '@/pages/home/content'
+import PhoneApp from '@/components/ds/PhoneApp.vue'
+import RangeReading from '@/components/ds/RangeReading.vue'
 
-const { t, locale } = useI18n()
-
-const isFrench = computed(() => locale.value === 'fr')
-const heroLayoutClass = computed(() =>
-  isFrench.value ? '2xl:grid-cols-2 2xl:gap-24' : 'lg:grid-cols-2 lg:gap-20 xl:gap-24',
-)
-const heroTextAlignClass = computed(() => (isFrench.value ? 'text-center 2xl:text-left' : 'text-center lg:text-left'))
-const heroTitleClass = computed(() =>
-  isFrench.value
-    ? 'mx-auto mb-5 max-w-[13ch] text-[clamp(28px,6.8vw,56px)] leading-[1] font-semibold tracking-[-0.05em] text-[oklch(13%_0.01_240)] xl:max-w-[14ch] 2xl:mx-0 2xl:mb-6 2xl:max-w-none 2xl:leading-[1.02]'
-    : 'mx-auto mb-5 max-w-[14ch] text-[clamp(34px,10vw,72px)] leading-[0.98] font-semibold tracking-[-0.05em] text-[oklch(13%_0.01_240)] lg:mx-0 lg:mb-6 lg:max-w-none lg:leading-[1.02]',
-)
-const heroImageClass = computed(() =>
-  isFrench.value
-    ? 'hidden items-center justify-center 2xl:flex'
-    : 'hidden items-center justify-center lg:flex',
-)
-const heroNowrapClass = computed(() => (isFrench.value ? '2xl:whitespace-nowrap' : 'lg:whitespace-nowrap'))
+const { t } = useI18n()
 </script>
 
 <template>
-  <section
-    id="hero"
-    :class="[
-      'mx-auto grid min-h-screen max-w-[1320px] grid-cols-1 items-center gap-10 px-4 pb-14 pt-[110px] sm:px-7 sm:pb-16 md:px-14 md:pb-20 md:pt-[130px]',
-      heroLayoutClass,
-    ]"
-  >
-    <div :class="heroTextAlignClass">
-      <h1
-        data-aos="fade-up"
-        data-aos-delay="80"
-        :class="heroTitleClass"
-      >
-        <span :class="['block', heroNowrapClass]">{{ t('hero.titleStart') }}</span>
-        <em :class="['mt-1 block not-italic font-light text-[oklch(44%_0.095_158)]', isFrench ? '2xl:mt-2' : 'lg:mt-2', heroNowrapClass]">{{ t('hero.titleAccent') }}</em>
-        <span :class="['mt-1 block tracking-[-0.05em] text-[oklch(28%_0.01_240)]', isFrench ? '2xl:mt-2' : 'lg:mt-2', heroNowrapClass]">
-          {{ t('hero.titleEnd') }}
-        </span>
-      </h1>
-      <p
-        data-aos="fade-up"
-        data-aos-delay="160"
-        :class="[
-          'mx-auto mb-8 max-w-[500px] text-[15px] leading-[1.7] font-light text-[oklch(48%_0.008_240)] sm:text-[clamp(16px,1.6vw,18px)]',
-          isFrench ? '2xl:mx-0 2xl:mb-10' : 'lg:mx-0 lg:mb-10',
-        ]"
-      >
-        {{ t('hero.description') }}
-      </p>
-      <div
-        data-aos="fade-up"
-        data-aos-delay="240"
-        :class="[
-          'flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center',
-          isFrench ? '2xl:justify-start 2xl:gap-[14px]' : 'lg:justify-start lg:gap-[14px]',
-        ]"
-      >
-        <a
-          href="#cta"
-          class="inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-[oklch(44%_0.095_158)] px-[22px] py-[11px] text-sm font-medium tracking-[-0.01em] text-white transition hover:-translate-y-px hover:bg-[oklch(52%_0.095_158)] active:translate-y-0 sm:w-auto"
-        >
-          {{ t('hero.primaryCta') }}
-        </a>
-        <a
-          href="#how"
-          class="inline-flex w-full items-center justify-center gap-2 rounded-[6px] border border-black/18 bg-transparent px-[22px] py-[11px] text-sm font-normal tracking-[-0.01em] text-[oklch(13%_0.01_240)] transition hover:border-[oklch(44%_0.095_158)] hover:text-[oklch(44%_0.095_158)] sm:w-auto"
-        >
-          {{ t('hero.secondaryCta') }}
-        </a>
+  <header id="hero" class="c-card herocard">
+    <div class="hero-copy">
+      <span class="c-meta">{{ t('hero.meta') }}</span>
+      <h1 class="c-hero">{{ t('hero.lead') }} <strong>{{ t('hero.strong') }}</strong></h1>
+      <p class="c-lead">{{ t('hero.body') }}</p>
+      <div class="c-acts">
+        <RouterLink :to="{ hash: '#cta' }" class="c-btn c-btn-primary">{{ t('hero.primary') }}</RouterLink>
+        <RouterLink :to="{ hash: '#problem' }" class="c-btn">{{ t('hero.secondary') }}</RouterLink>
       </div>
     </div>
 
-    <div
-      data-aos="fade-up"
-      data-aos-delay="160"
-      :class="heroImageClass"
-    >
-      <img
-        data-float
-        :src="productImages.line"
-        alt="CatSensor feline health monitoring device"
-        width="900"
-        height="864"
-        fetchpriority="high"
-        decoding="async"
-        class="w-full max-w-[380px] drop-shadow-[0_24px_48px_rgba(0,0,0,0.10)] 2xl:max-w-[460px] 2xl:drop-shadow-[0_32px_64px_rgba(0,0,0,0.10)]"
-      />
-    </div>
-  </section>
+    <figure class="vis">
+      <div class="vis-stage">
+        <div class="disc" aria-hidden="true"></div>
+        <PhoneApp class="vis-phone" />
+        <div class="c-float vis-float vis-float-weight">
+          <RangeReading :label="t('phone.floatWeight')" :value="t('phone.floatWeightValue')" :band-left="44" :band-width="36" :dot="64" />
+        </div>
+        <div class="c-float vis-float vis-float-meal">
+          <span class="c-meta">{{ t('phone.floatMeal') }}</span>
+          <div class="vis-float-title">{{ t('phone.floatMealTitle') }}</div>
+        </div>
+      </div>
+      <figcaption class="c-caption vis-caption">{{ t('hero.example') }}</figcaption>
+    </figure>
+  </header>
 </template>
+
+<style scoped>
+.herocard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  gap: var(--space-10);
+  align-items: center;
+  min-height: 680px;
+  padding: 0 0 0 var(--hero-pad);
+  overflow: hidden;
+}
+.hero-copy { padding: var(--space-16) 0; }
+.hero-copy .c-hero { margin-top: var(--space-6); }
+.hero-copy .c-lead { margin-top: var(--space-6); }
+.hero-copy .c-acts { margin-top: var(--space-8); }
+
+.vis { position: relative; margin: 0; height: 680px; }
+.vis-stage { position: absolute; inset: 0; }
+.disc { position: absolute; left: 20px; top: 100px; width: 480px; height: 480px; border-radius: 50%; background: var(--bg); }
+.vis-phone { position: absolute; left: 128px; top: 70px; }
+.vis-float { position: absolute; }
+.vis-float-weight { left: 8px; top: 512px; width: 184px; }
+.vis-float-meal { right: 16px; top: 140px; width: 200px; }
+.vis-float-meal .c-meta { display: block; }
+.vis-float-title { margin-top: var(--space-1); font-weight: 600; }
+.vis-caption { position: absolute; left: 128px; bottom: 24px; }
+
+@media (max-width: 1180px) {
+  .herocard { grid-template-columns: minmax(0, 1fr) 440px; }
+  .vis-stage { transform: scale(0.85); transform-origin: left center; }
+  .vis-caption { left: 108px; }
+}
+
+@media (max-width: 960px) {
+  .herocard { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--hero-pad); }
+  .hero-copy { padding: var(--space-10) 0 0; }
+  .vis { width: 520px; max-width: 100%; height: 640px; margin: 0 auto; }
+  .vis-stage { transform: none; left: 50%; width: 520px; margin-left: -260px; }
+  .vis-caption { left: 0; right: 0; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .vis { height: 664px; }
+  .disc { left: 60px; top: 110px; width: 400px; height: 400px; }
+  .vis-float-weight { left: 96px; top: 500px; width: 168px; }
+  .vis-float-meal { right: 92px; top: 96px; width: 176px; }
+}
+</style>
