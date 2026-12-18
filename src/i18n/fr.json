@@ -25,12 +25,11 @@
         "hash": "#story"
       }
     ],
-    "locale": "English",
-    "localeAria": "Lire ce site en anglais",
     "menu": "Menu",
     "close": "Fermer",
     "follow": "Suivre le développement",
-    "contact": "Contact"
+    "contact": "Contact",
+    "langLabel": "Langue du site"
   },
   "hero": {
     "meta": "Suivi de santé féline, à la maison",

@@ -61,11 +61,23 @@ onBeforeUnmount(() => {
           {{ link.label }}
         </RouterLink>
         <RouterLink :to="contactPath" class="nav-it">{{ t('nav.contact') }}</RouterLink>
-        <button type="button" class="nav-it nav-locale" :aria-label="t('nav.localeAria')" @click="toggleLocale">
-          {{ t('nav.locale') }}
-        </button>
-        <RouterLink :to="toHome('#cta')" class="c-btn c-btn-primary c-btn-sm">{{ t('nav.follow') }}</RouterLink>
       </nav>
+
+      <div class="lang" role="group" :aria-label="t('nav.langLabel')">
+        <button
+          v-for="code in (['fr', 'en'] as const)"
+          :key="code"
+          type="button"
+          :class="['lang-it', { 'is-current': locale === code }]"
+          :aria-pressed="locale === code"
+          :lang="code"
+          @click="locale !== code && toggleLocale()"
+        >
+          {{ code.toUpperCase() }}
+        </button>
+      </div>
+
+      <RouterLink :to="toHome('#cta')" class="c-btn c-btn-primary c-btn-sm nav-cta">{{ t('nav.follow') }}</RouterLink>
 
       <button
         type="button"
@@ -87,11 +99,6 @@ onBeforeUnmount(() => {
           <li>
             <RouterLink :to="contactPath" class="mobile-nav-it" @click="closeMenu">{{ t('nav.contact') }}</RouterLink>
           </li>
-          <li>
-            <button type="button" class="mobile-nav-it" :aria-label="t('nav.localeAria')" @click="toggleLocale">
-              {{ t('nav.locale') }}
-            </button>
-          </li>
         </ul>
         <RouterLink :to="toHome('#cta')" class="c-btn c-btn-primary mobile-nav-cta" @click="closeMenu">
           {{ t('nav.follow') }}
@@ -111,7 +118,8 @@ onBeforeUnmount(() => {
   transition: border-color var(--duration) var(--ease);
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
-.site-header-row { display: flex; align-items: center; gap: var(--space-8); height: 80px; }
+.site-header-row { display: flex; align-items: center; gap: var(--space-6); height: 80px; }
+.nav { margin-right: var(--space-2); }
 @media (max-width: 1180px) { .site-header-row, .nav { gap: var(--space-6); } }
 
 .wm {
@@ -140,6 +148,30 @@ onBeforeUnmount(() => {
 .nav-it:hover { color: var(--fg); }
 .nav-toggle { display: none; }
 
+.lang {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+.lang-it {
+  min-width: 40px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-2);
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.lang-it:hover:not(.is-current) { background: var(--surface-hover); color: var(--fg); }
+.lang-it.is-current { background: var(--fg); color: var(--on-fg); cursor: default; }
+
 .mobile-nav { padding-bottom: var(--space-4); }
 .mobile-nav-card { display: flex; flex-direction: column; gap: var(--space-6); }
 .mobile-nav-it {
@@ -156,8 +188,8 @@ onBeforeUnmount(() => {
 .mobile-nav-cta { width: 100%; }
 
 @media (max-width: 1040px) {
-  .site-header-row { height: 68px; }
-  .nav { display: none; }
+  .site-header-row { height: 68px; gap: var(--space-3); }
+  .nav, .nav-cta { display: none; }
   .nav-toggle { display: inline-flex; }
 }
 @media (min-width: 1041px) {

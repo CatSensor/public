@@ -25,12 +25,11 @@
         "hash": "#story"
       }
     ],
-    "locale": "Français",
-    "localeAria": "Read this site in French",
     "menu": "Menu",
     "close": "Close",
     "follow": "Follow development",
-    "contact": "Contact"
+    "contact": "Contact",
+    "langLabel": "Site language"
   },
   "hero": {
     "meta": "Feline health monitoring, at home",
