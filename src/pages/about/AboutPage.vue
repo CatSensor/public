@@ -42,7 +42,7 @@ const quote = (text: string) => (locale.value === 'fr' ? `« ${text} »` : `“$
   <section class="ch" aria-labelledby="approach-title">
     <ChapterHead id="approach-title" :label="t('about.approach.label')" :lead="t('about.approach.lead')" :strong="t('about.approach.strong')" />
     <div class="c-grid">
-      <div v-reveal class="c-card c-mint c-span-7">
+      <div v-reveal class="c-card c-mint c-span-7 approach-card">
         <p class="c-lead approach-lead">{{ t('about.approach.description') }}</p>
         <p class="c-body gap-6">{{ t('about.approach.details') }}</p>
       </div>
@@ -96,6 +96,7 @@ const quote = (text: string) => (locale.value === 'fr' ? `« ${text} »` : `“$
 .gap-6 { margin-top: var(--space-6); }
 .member-quote { margin: 0; font-size: 17px; line-height: 1.5; color: var(--fg); }
 .approach-lead { color: var(--fg); }
+.approach-card { display: flex; flex-direction: column; justify-content: center; }
 
 .milestone { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-3) var(--space-8); }
 .milestone:not(:first-child) { padding-top: var(--space-8); }

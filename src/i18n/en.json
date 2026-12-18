@@ -38,7 +38,7 @@
     "body": "CatSensor weighs your cat while it eats and follows how its body composition changes, so the changes it hides become visible.",
     "primary": "Follow development",
     "secondary": "Read the story",
-    "example": "Example screen, illustrative values"
+    "example": "Example screen, illustrative values. Body composition: experimental indicator."
   },
   "phone": {
     "meta": "Mochi · today",
@@ -66,7 +66,9 @@
   },
   "chart": {
     "start": "30 days ago",
-    "end": "today"
+    "end": "today",
+    "startShort": "−30 d",
+    "endShort": "today"
   },
   "problem": {
     "label": "01 · the problem",
@@ -163,12 +165,12 @@
           "value": "4.62 kg"
         },
         {
-          "text": "Follows the trend of its hydration",
-          "value": "steady"
+          "text": "Follows the trend of its hydration (experimental)",
+          "value": ""
         },
         {
-          "text": "Follows the trend of its muscle mass and body fat",
-          "value": "steady"
+          "text": "Follows the trend of its muscle mass and body fat (experimental)",
+          "value": ""
         },
         {
           "text": "Flags what leaves its usual range",
@@ -198,7 +200,7 @@
       },
       {
         "title": "It follows its body composition",
-        "body": "Bio-impedance measures the body's electrical resistance. We are studying it to follow trends in hydration and muscle mass; its accuracy in cats is still to be validated."
+        "body": "Bio-impedance measures the body's electrical resistance. We are studying it to follow trends in hydration, muscle mass and body fat; its accuracy in cats is still to be validated."
       }
     ]
   },
@@ -247,7 +249,7 @@
           "within range"
         ]
       ],
-      "caption": "Illustrative example. A wellness-monitoring tool, it does not diagnose."
+      "caption": "Illustrative example. Hydration and muscle mass are experimental indicators. A wellness-monitoring tool, it does not diagnose."
     }
   },
   "story": {
@@ -425,7 +427,7 @@
       "lead": "A discreet tool,",
       "strong": "genuinely useful every day",
       "description": "We are building CatSensor to make early health signals simple, visible, and actionable at home.",
-      "details": "Our work brings together development, field validation, and conversations with cat owners. Every step is designed to create a discreet, understandable tool that is genuinely useful in everyday life.",
+      "details": "Our work brings together development, validating the need, and conversations with cat owners. Every step is designed to create a discreet, understandable tool that is genuinely useful in everyday life.",
       "principles": [
         {
           "meta": "simple",
@@ -451,11 +453,11 @@
       "items": [
         {
           "period": "February 2026",
-          "title": "Partnership and field validation",
+          "title": "Partnership and need validation",
           "summary": "William and Samuel teamed up during their Systems Development course and identified the problem that would become CatSensor.",
           "details": [
             "Interviews were conducted with veterinarians, cat owners, and professionals in bio-impedance.",
-            "A quantitative validation survey was run with around 100 respondents.",
+            "A survey of around 100 respondents to validate the need.",
             "The results confirmed the need and helped define product priorities."
           ]
         },
@@ -464,7 +466,7 @@
           "title": "1st place, Startup Phase 2 Validation",
           "summary": "William and Samuel won first place at Projet Startup Phase 2 - Validation with CatSensor.",
           "details": [
-            "The project received official recognition for validation quality and potential.",
+            "Official recognition of the project's potential and of how the need was validated.",
             "The roadmap accelerated toward hardware execution."
           ],
           "proofUrl": "https://www.linkedin.com/posts/hubcst_cegepsoreltracy-hubcst-parcoursstartup-activity-7461512242224865280-jZRo?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD5S4a4BBvvxBlOBgyt16n31XRQ09lCCibc",
@@ -583,7 +585,7 @@
       }
     ],
     "commitments": {
-      "label": "Loi 25",
+      "label": "09 · law 25",
       "lead": "How this site applies",
       "strong": "privacy by default",
       "description": "This page is written in plain language and is linked directly from the website. Non-essential tracking is off by default, and Google Analytics stays inactive until the user opts in.",
@@ -601,7 +603,8 @@
           "body": "By default, the site limits collection to what is necessary for core operation and functional preferences only."
         }
       ]
-    }
+    },
+    "tocLabel": "On this page"
   },
   "cookie": {
     "eyebrow": "Your privacy",

@@ -14,23 +14,18 @@ const parts = computed(() => tm('station.parts') as Part[])
   <section id="station" class="ch" aria-labelledby="station-title">
     <ChapterHead id="station-title" :label="t('station.label')" :lead="t('station.lead')" :strong="t('station.strong')" />
     <div class="c-grid">
-      <!-- Photo to come: the station alone, three-quarter view from slightly above, 4:3, background #fbfaf8. -->
-      <div v-reveal class="c-slot c-span-7 station-slot" aria-hidden="true"></div>
-      <div v-reveal class="c-card c-span-5">
-        <ol class="c-rows">
-          <li v-for="part in parts" :key="part.title">
-            <h3 class="c-title">{{ part.title }}</h3>
-            <p class="c-body">{{ part.body }}</p>
-          </li>
-        </ol>
-      </div>
+      <!--
+        Photo to come: the station alone, three-quarter view from slightly above, 4:3,
+        background #fbfaf8. When it exists, put it in a c-span-7 figure before the parts.
+      -->
+      <article v-for="(part, index) in parts" :key="part.title" v-reveal :class="['c-card', 'c-span-4', { 'c-mint': index === 2 }]">
+        <h3 class="c-title">{{ part.title }}</h3>
+        <p class="c-body part-body">{{ part.body }}</p>
+      </article>
     </div>
   </section>
 </template>
 
 <style scoped>
-.station-slot { min-height: 460px; aspect-ratio: 4 / 3; }
-@media (max-width: 960px) {
-  .station-slot { min-height: 0; }
-}
+.part-body { margin-top: var(--space-2); }
 </style>

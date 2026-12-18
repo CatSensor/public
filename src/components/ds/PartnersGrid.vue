@@ -25,7 +25,8 @@ const partners = computed(() =>
         </span>
         <span>
           <span class="partner-name">{{ partner.name }}</span>
-          <span class="c-meta partner-host">{{ partner.host }}<span class="sr-only"> ({{ t('partners.newTab') }})</span></span>
+          <span class="c-meta partner-host">{{ partner.host }}</span>
+          <span class="sr-only">({{ t('partners.newTab') }})</span>
         </span>
       </a>
     </li>
@@ -34,6 +35,7 @@ const partners = computed(() =>
 
 <style scoped>
 .partner { padding: 0; }
+.partner-link { position: relative; }
 .partner-link {
   display: flex;
   flex-direction: column;
@@ -61,4 +63,11 @@ const partners = computed(() =>
 .partner-link:hover .partner-mark img { filter: none; opacity: 1; }
 .partner-name { display: block; min-height: 2.6em; font-size: 17px; font-weight: 600; line-height: 1.3; }
 .partner-host { display: block; margin-top: var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 600px) {
+  .partner { grid-column: span 6; }
+  .partner-link { gap: var(--space-4); padding: var(--space-6); }
+  .partner-mark { height: 48px; }
+  .partner-mark img { max-width: 100%; max-height: 40px; }
+  .partner-name { font-size: 15px; }
+}
 </style>

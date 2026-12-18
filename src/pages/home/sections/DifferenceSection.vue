@@ -38,7 +38,7 @@ const catsensorItems = computed(() => tm('difference.catsensor.items') as Row[])
 </template>
 
 <style scoped>
-.compare { align-items: start; }
+.compare { align-items: stretch; }
 .compare-title { margin-top: var(--space-2); }
 .compare-caption { margin-top: var(--space-4); }
 </style>

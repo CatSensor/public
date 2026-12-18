@@ -26,13 +26,28 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
 
   <section class="ch policy" :aria-label="t('privacy.hero.meta')">
     <div class="c-grid">
-      <article v-for="(card, index) in cards" :key="card.title" v-reveal class="c-card c-span-8">
+      <nav class="c-span-4 toc" :aria-label="t('privacy.tocLabel')">
+        <div class="c-card toc-card">
+          <span class="c-meta">{{ t('privacy.tocLabel') }}</span>
+          <ol class="toc-list">
+            <li v-for="(card, index) in cards" :key="card.title">
+              <a :href="`#policy-${index + 1}`" class="toc-link">
+                <span class="c-meta">{{ pad(index) }}</span>
+                <span>{{ card.title }}</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </nav>
+      <div class="c-span-8 policy-cards">
+      <article v-for="(card, index) in cards" :id="`policy-${index + 1}`" :key="card.title" v-reveal class="c-card">
         <span class="c-meta">{{ pad(index) }}</span>
         <h2 class="c-title card-title">{{ card.title }}</h2>
         <ul class="c-rows card-rows">
           <li v-for="item in card.items" :key="item" class="c-body">{{ item }}</li>
         </ul>
       </article>
+      </div>
     </div>
   </section>
 
@@ -52,6 +67,27 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
 <style scoped>
 .effective { margin-top: var(--space-8); }
 .policy { margin-top: var(--space-4); }
+.policy-cards { display: flex; flex-direction: column; gap: var(--space-4); }
+.toc { order: 2; }
+.toc-card { position: sticky; top: 96px; }
+.toc-list { margin-top: var(--space-4); }
+.toc-list li + li { margin-top: var(--space-1); }
+.toc-link {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--fg-2);
+  text-decoration: none;
+  transition: color var(--duration) var(--ease);
+}
+.toc-link .c-meta { line-height: 1.6; }
+.toc-link:hover { color: var(--fg); }
+@media (max-width: 960px) {
+  .toc { display: none; }
+}
 .card-title { margin-top: var(--space-2); }
 .card-rows { margin-top: var(--space-6); }
 .card-rows > li:first-child { padding-top: var(--space-4); border-top: 1px solid var(--line); }

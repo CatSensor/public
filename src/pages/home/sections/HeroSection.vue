@@ -57,11 +57,11 @@ const { t } = useI18n()
 .disc { position: absolute; left: 20px; top: 100px; width: 480px; height: 480px; border-radius: 50%; background: var(--bg); }
 .vis-phone { position: absolute; left: 128px; top: 70px; }
 .vis-float { position: absolute; }
-.vis-float-weight { left: 8px; top: 512px; width: 184px; }
-.vis-float-meal { right: 16px; top: 140px; width: 200px; }
+.vis-float-weight { left: 8px; top: 548px; width: 184px; }
+.vis-float-meal { right: 0; top: 150px; width: 224px; }
 .vis-float-meal .c-meta { display: block; }
 .vis-float-title { margin-top: var(--space-1); font-weight: 600; }
-.vis-caption { position: absolute; left: 128px; bottom: 24px; }
+.vis-caption { position: absolute; left: 128px; bottom: 16px; max-width: 300px; }
 
 @media (max-width: 1180px) {
   .herocard { grid-template-columns: minmax(0, 1fr) 440px; }

@@ -56,7 +56,7 @@ const week = computed(() => tm('problem.week') as Day[])
 </template>
 
 <style scoped>
-.hidden-card { gap: 48px; }
+.hidden-card { justify-content: flex-start; gap: 48px; }
 .hidden-body { margin-top: var(--space-3); font-size: 19px; }
 .seen { margin-top: var(--space-3); }
 .seen li {

@@ -81,6 +81,7 @@ async function submit() {
         class="c-input"
         type="email"
         autocomplete="email"
+        aria-required="true"
         :placeholder="t('form.placeholder')"
         :aria-invalid="error ? 'true' : undefined"
         :aria-describedby="error ? 'signup-error' : 'signup-note'"

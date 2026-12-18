@@ -27,7 +27,7 @@ const readings = computed(() =>
       <span class="c-meta">{{ t('phone.meta') }}</span>
       <span class="c-figure">{{ t('phone.weight') }}<small>kg</small></span>
       <span class="c-caption">{{ t('phone.status') }}</span>
-      <WeightChart :width="300" :height="130" :label="t('phone.chartLabel')" style="margin-top: 16px" />
+      <WeightChart :width="300" :height="100" :label="t('phone.chartLabel')" style="margin-top: 16px" />
       <ul class="c-phone-list">
         <li v-for="reading in readings" :key="reading.label">
           <RangeReading v-bind="reading" />

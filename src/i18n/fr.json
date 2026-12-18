@@ -38,7 +38,7 @@
     "body": "CatSensor pèse votre chat pendant qu'il mange et suit l'évolution de sa composition corporelle, pour rendre visibles les changements qu'il cache.",
     "primary": "Suivre le développement",
     "secondary": "Lire l'histoire",
-    "example": "Écran d'exemple, valeurs illustratives"
+    "example": "Écran d'exemple, valeurs illustratives. Composition corporelle : indicateur expérimental."
   },
   "phone": {
     "meta": "Mochi · aujourd'hui",
@@ -60,13 +60,15 @@
       }
     ],
     "floatWeight": "Poids",
-    "floatWeightValue": "4,62 kg",
+    "floatWeightValue": "4,62 kg",
     "floatMeal": "07:42 · repas du matin",
     "floatMealTitle": "Mesure enregistrée"
   },
   "chart": {
     "start": "il y a 30 jours",
-    "end": "aujourd'hui"
+    "end": "aujourd'hui",
+    "startShort": "−30 j",
+    "endShort": "auj."
   },
   "problem": {
     "label": "01 · le problème",
@@ -100,7 +102,7 @@
       "figure": "−0,26",
       "unit": "kg en 4 jours",
       "note": "sous sa plage habituelle depuis lundi",
-      "chartLabel": "Poids stable pendant 26 jours, puis en baisse de 0,26 kg en 4 jours, sous la plage habituelle",
+      "chartLabel": "Poids stable pendant 26 jours, puis en baisse de 0,26 kg en 4 jours, sous la plage habituelle",
       "caption": "Exemple illustratif"
     },
     "noData": {
@@ -160,15 +162,15 @@
       "items": [
         {
           "text": "Pèse votre chat à chaque repas",
-          "value": "4,62 kg"
+          "value": "4,62 kg"
         },
         {
-          "text": "Suit la tendance de son hydratation",
-          "value": "stable"
+          "text": "Suit la tendance de son hydratation (expérimental)",
+          "value": ""
         },
         {
-          "text": "Suit la tendance de sa masse musculaire et de sa masse grasse",
-          "value": "stable"
+          "text": "Suit la tendance de sa masse musculaire et de sa masse grasse (expérimental)",
+          "value": ""
         },
         {
           "text": "Signale ce qui sort de sa plage habituelle",
@@ -198,7 +200,7 @@
       },
       {
         "title": "Elle suit sa composition corporelle",
-        "body": "La bio-impédance mesure la résistance électrique du corps. Nous l'étudions pour suivre les tendances de l'hydratation et de la masse musculaire ; sa précision chez le chat reste à valider."
+        "body": "La bio-impédance mesure la résistance électrique du corps. Nous l'étudions pour suivre les tendances de l'hydratation, de la masse musculaire et de la masse grasse ; sa précision chez le chat reste à valider."
       }
     ]
   },
@@ -206,7 +208,7 @@
     "label": "05 · pour le vétérinaire",
     "lead": "Arrivez au rendez-vous",
     "strong": "avec un historique à montrer",
-    "body": "Exportez l'historique complet en un clic : des courbes sur 30 jours, 90 jours et sur l'année.",
+    "body": "Exportez l'historique complet en un clic : des courbes sur 30 jours, 90 jours et sur l'année.",
     "periods": [
       {
         "meta": "30 jours",
@@ -233,7 +235,7 @@
       "rows": [
         [
           "Poids",
-          "4,61 kg en moyenne",
+          "4,61 kg en moyenne",
           "dans sa plage"
         ],
         [
@@ -247,7 +249,7 @@
           "dans sa plage"
         ]
       ],
-      "caption": "Exemple illustratif. Outil de suivi du bien-être, ne pose aucun diagnostic."
+      "caption": "Exemple illustratif. L'hydratation et la masse musculaire sont des indicateurs expérimentaux. Outil de suivi du bien-être, ne pose aucun diagnostic."
     }
   },
   "story": {
@@ -380,7 +382,7 @@
     },
     "partner": {
       "title": "Devenir partenaire",
-      "body": "Refuge, clinique vétérinaire ou organisation : nous cherchons des partenaires pour valider CatSensor sur des cas réels.",
+      "body": "Refuge, clinique vétérinaire ou organisation : nous cherchons des partenaires pour valider CatSensor sur des cas réels.",
       "link": "Voir nos partenaires"
     }
   },
@@ -425,7 +427,7 @@
       "lead": "Un outil discret,",
       "strong": "réellement utile au quotidien",
       "description": "Nous construisons CatSensor pour rendre les premiers signaux de santé simples, visibles et actionnables à la maison.",
-      "details": "Notre travail réunit développement, validation terrain et écoute des propriétaires de chats. Chaque étape est pensée pour créer un outil discret, compréhensible et réellement utile au quotidien.",
+      "details": "Notre travail réunit développement, validation du besoin et écoute des propriétaires de chats. Chaque étape est pensée pour créer un outil discret, compréhensible et réellement utile au quotidien.",
       "principles": [
         {
           "meta": "simple",
@@ -451,11 +453,11 @@
       "items": [
         {
           "period": "Février 2026",
-          "title": "Association et validation terrain",
+          "title": "Association et validation du besoin",
           "summary": "William et Samuel s'associent pendant le cours de Développement de Système et identifient la problématique à l'origine de CatSensor.",
           "details": [
             "Entrevues avec des vétérinaires, des propriétaires de chats et des professionnels du milieu de la bio-impédance.",
-            "Validation quantitative via un sondage d'environ 100 répondants.",
+            "Sondage d'environ 100 répondants pour valider le besoin.",
             "Les résultats confirment la pertinence du besoin et orientent les priorités produit."
           ]
         },
@@ -464,7 +466,7 @@
           "title": "1re place, Startup Phase 2 Validation",
           "summary": "William et Samuel remportent la première place au Projet Startup Phase 2 - Validation avec CatSensor.",
           "details": [
-            "Reconnaissance officielle de la qualité de la validation et du potentiel du projet.",
+            "Reconnaissance officielle du potentiel du projet et de la démarche de validation du besoin.",
             "Accélération de la feuille de route pour passer à l'étape matérielle."
           ],
           "proofUrl": "https://www.linkedin.com/posts/hubcst_cegepsoreltracy-hubcst-parcoursstartup-activity-7461512242224865280-jZRo?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD5S4a4BBvvxBlOBgyt16n31XRQ09lCCibc",
@@ -568,9 +570,9 @@
       {
         "title": "Responsable de la protection des renseignements personnels",
         "items": [
-          "Responsable : CatSensor",
-          "Courriel : privacy@catsensor.ca",
-          "Région : Québec, Canada"
+          "Responsable : CatSensor",
+          "Courriel : privacy@catsensor.ca",
+          "Région : Québec, Canada"
         ]
       },
       {
@@ -583,7 +585,7 @@
       }
     ],
     "commitments": {
-      "label": "Loi 25",
+      "label": "09 · loi 25",
       "lead": "Comment ce site applique",
       "strong": "la confidentialité par défaut",
       "description": "Cette page est rédigée en langage clair et accessible directement depuis le site. Les outils de suivi non essentiels sont désactivés par défaut et Google Analytics reste inactif tant que l'utilisateur n'a pas accepté.",
@@ -601,7 +603,8 @@
           "body": "Par défaut, le site limite la collecte à ce qui est nécessaire à son fonctionnement essentiel et aux préférences fonctionnelles seulement."
         }
       ]
-    }
+    },
+    "tocLabel": "Sur cette page"
   },
   "cookie": {
     "eyebrow": "Votre vie privée",
@@ -618,7 +621,7 @@
     "close": "Fermer les paramètres de confidentialité",
     "alwaysActive": "Toujours actif",
     "optional": "Facultatif",
-    "changeNote": "Vous pouvez rouvrir ces paramètres en tout temps avec le lien « Paramètres des témoins » au bas de chaque page. Consultez notre ",
+    "changeNote": "Vous pouvez rouvrir ces paramètres en tout temps avec le lien « Paramètres des témoins » au bas de chaque page. Consultez notre ",
     "save": "Enregistrer mes choix",
     "categories": {
       "necessary": {

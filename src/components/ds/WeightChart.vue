@@ -49,7 +49,8 @@ const MAX = 4.8
 const chart = computed(() => {
   const data = SERIES[props.series]
   const W = measured.value ?? props.width
-  const H = props.height
+  /* On narrow screens a tall chart exaggerates the swings: let the height follow the width. */
+  const H = W < 480 ? Math.min(props.height, Math.max(110, Math.round(W * 0.45))) : props.height
   const L = 52
   const R = W - 8
   const T = 12
@@ -79,8 +80,9 @@ const chart = computed(() => {
     })),
     path,
     width: W,
-    /* Below this width the two time labels would collide. */
-    showTime: W >= 320,
+    height: H,
+    /* Below this width the full time labels would collide: use the short ones. */
+    short: W < 320,
     left: L,
     right: R,
     axisY: H - 8,
@@ -92,7 +94,7 @@ const chart = computed(() => {
 </script>
 
 <template>
-  <svg ref="svg" class="c-chart" :viewBox="`0 0 ${chart.width} ${height}`" role="img" :aria-label="label">
+  <svg ref="svg" class="c-chart" :viewBox="`0 0 ${chart.width} ${chart.height}`" role="img" :aria-label="label">
     <rect class="c-chart-band" :x="chart.band.x" :y="chart.band.y" :width="chart.band.width" :height="chart.band.height" rx="4" />
     <template v-for="line in chart.grid" :key="line.y">
       <line class="c-chart-grid" :x1="chart.left" :x2="chart.right" :y1="line.y" :y2="line.y" />
@@ -107,9 +109,7 @@ const chart = computed(() => {
       :cy="dot.cy.toFixed(1)"
       r="4"
     />
-    <template v-if="chart.showTime">
-      <text class="c-chart-axis" text-anchor="start" :x="chart.left" :y="chart.axisY">{{ t('chart.start') }}</text>
-      <text class="c-chart-axis" text-anchor="end" :x="chart.right" :y="chart.axisY">{{ t('chart.end') }}</text>
-    </template>
+    <text class="c-chart-axis" text-anchor="start" :x="chart.left" :y="chart.axisY">{{ chart.short ? t('chart.startShort') : t('chart.start') }}</text>
+    <text class="c-chart-axis" text-anchor="end" :x="chart.right" :y="chart.axisY">{{ chart.short ? t('chart.endShort') : t('chart.end') }}</text>
   </svg>
 </template>

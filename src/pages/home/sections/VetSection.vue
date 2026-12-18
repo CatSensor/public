@@ -17,7 +17,7 @@ const rows = computed(() => tm('vet.report.rows') as string[][])
   <section id="vet" class="ch" aria-labelledby="vet-title">
     <ChapterHead id="vet-title" :label="t('vet.label')" :lead="t('vet.lead')" :strong="t('vet.strong')" />
     <div class="c-grid">
-      <div v-reveal class="c-card c-span-5 c-stack">
+      <div v-reveal class="c-card c-span-5 c-stack vet-intro">
         <p class="c-lead">{{ t('vet.body') }}</p>
         <ul class="c-rows">
           <li v-for="period in periods" :key="period.meta">
@@ -52,4 +52,5 @@ const rows = computed(() => tm('vet.report.rows') as string[][])
 
 <style scoped>
 .sheet-caption { margin-top: var(--space-4); }
+.vet-intro { justify-content: flex-start; }
 </style>

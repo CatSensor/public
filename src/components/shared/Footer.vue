@@ -81,6 +81,8 @@ function openCookieSettings() {
 
 @media (max-width: 960px) {
   .follow { grid-template-columns: 1fr; padding: var(--card-pad); }
-  .foot { flex-direction: column; padding-left: var(--space-2); padding-right: var(--space-2); }
+  .foot { flex-direction: column; }
+  .foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-nav a, .foot-nav button { white-space: normal; text-align: left; }
 }
 </style>

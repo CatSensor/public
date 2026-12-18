@@ -42,20 +42,41 @@ function refuseOptional() {
   closeSettings()
 }
 
-/* Bring keyboard users to the choice as soon as it appears, without scrolling the page. */
-watch(showBanner, async (visible) => {
-  if (!visible) return
+/*
+ * While the bar is up, reserve its height at the bottom of the page and of
+ * scrolled-to targets, so it never hides the end of the page or a focused field.
+ * Once a choice is made, hand focus back to the page instead of losing it.
+ */
+let resizeObserver: ResizeObserver | undefined
+
+function reserveSpace(height: number) {
+  document.documentElement.style.setProperty('--consent-space', `${height}px`)
+}
+
+watch(showBanner, async (visible, wasVisible) => {
+  if (typeof document === 'undefined') return
+  resizeObserver?.disconnect()
+  if (!visible) {
+    reserveSpace(0)
+    if (wasVisible) document.getElementById('main')?.focus({ preventScroll: true })
+    return
+  }
   await nextTick()
-  banner.value?.focus({ preventScroll: true })
+  if (!banner.value) return
+  resizeObserver = new ResizeObserver(([entry]) => reserveSpace(Math.ceil(entry.contentRect.height) + 56))
+  resizeObserver.observe(banner.value)
 }, { immediate: true })
 
 onMounted(() => window.addEventListener(OPEN_CONSENT_EVENT, openSettings))
-onBeforeUnmount(() => window.removeEventListener(OPEN_CONSENT_EVENT, openSettings))
+onBeforeUnmount(() => {
+  window.removeEventListener(OPEN_CONSENT_EVENT, openSettings)
+  resizeObserver?.disconnect()
+})
 </script>
 
 <template>
   <Transition name="consent">
-    <aside v-if="showBanner" ref="banner" class="c-float consent-banner" :aria-label="t('cookie.title')" tabindex="-1" @keydown.esc="refuseOptional">
+    <aside v-if="showBanner" ref="banner" class="c-float consent-banner" :aria-label="t('cookie.title')">
       <p class="consent-short">
         {{ t('cookie.short') }}
         <RouterLink :to="privacyRoute" class="c-link">{{ t('cookie.link') }}</RouterLink>
@@ -127,8 +148,6 @@ onBeforeUnmount(() => window.removeEventListener(OPEN_CONSENT_EVENT, openSetting
   border-radius: var(--radius-pill);
   transform: translateX(-50%);
 }
-.consent-banner:focus { outline: none; }
-.consent-banner:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .consent-short { flex: 1; min-width: 0; font-size: 15px; line-height: 1.45; color: var(--fg-2); }
 .consent-bar-actions { display: flex; flex-shrink: 0; align-items: center; gap: var(--space-2); }
 .consent-more {

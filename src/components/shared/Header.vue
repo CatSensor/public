@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
           :class="['lang-it', { 'is-current': locale === code }]"
           :aria-pressed="locale === code"
           :lang="code"
-          :aria-label="code === 'fr' ? 'Français' : 'English'"
+          :aria-label="code === 'fr' ? 'FR, Français' : 'EN, English'"
           @click="locale !== code && toggleLocale()"
         >
           {{ code.toUpperCase() }}

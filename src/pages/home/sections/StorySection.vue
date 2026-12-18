@@ -53,6 +53,7 @@ const aboutPath = computed(() => buildPagePath('about', (route.meta as Partial<S
 .fact .c-numeral { margin: var(--space-6) 0 var(--space-3); }
 .fact-body { margin-top: var(--space-2); }
 .milestones { display: flex; flex-direction: column; gap: var(--space-6); }
+.milestones .c-meta { display: block; }
 .milestone-title { margin-top: var(--space-2); }
 .milestone-next { padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .story-foot {
@@ -64,7 +65,4 @@ const aboutPath = computed(() => buildPagePath('about', (route.meta as Partial<S
   margin: var(--space-6) var(--card-pad) 0;
 }
 .story-more { font-size: 15px; font-weight: 500; }
-@media (max-width: 600px) {
-  .story-foot { margin-left: var(--space-2); margin-right: var(--space-2); }
-}
 </style>
