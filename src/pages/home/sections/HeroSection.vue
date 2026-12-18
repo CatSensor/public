@@ -44,7 +44,7 @@ const { t } = useI18n()
   gap: var(--space-10);
   align-items: center;
   min-height: 680px;
-  padding: 0 0 0 var(--hero-pad);
+  padding: 0 0 0 var(--card-pad);
   overflow: hidden;
 }
 .hero-copy { padding: var(--space-16) 0; }
@@ -70,7 +70,7 @@ const { t } = useI18n()
 }
 
 @media (max-width: 960px) {
-  .herocard { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--hero-pad); }
+  .herocard { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--card-pad); }
   .hero-copy { padding: var(--space-10) 0 0; }
   .vis { width: 520px; max-width: 100%; height: 640px; margin: 0 auto; }
   .vis-stage { transform: none; left: 50%; width: 520px; margin-left: -260px; }

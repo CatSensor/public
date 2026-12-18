@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute } from 'vue-router'
 
@@ -16,6 +16,14 @@ const email = ref('')
 const error = ref('')
 const status = ref<FormStatus>('idle')
 const position = ref<number | null>(null)
+const successTitle = ref<HTMLElement | null>(null)
+
+/* The form is replaced by a message: move focus there so it is not lost. */
+watch(status, async (value) => {
+  if (value !== 'success') return
+  await nextTick()
+  successTitle.value?.focus()
+})
 const locale = computed(() => (route.meta as Partial<SeoRouteMeta>).locale ?? 'fr')
 const privacyRoute = computed(() => buildPagePath('privacy', locale.value))
 
@@ -60,7 +68,7 @@ async function submit() {
 <template>
   <div v-if="status === 'success'" class="success" role="status">
     <span v-if="position" class="c-meta">{{ t('form.position', { n: position }) }}</span>
-    <p class="c-title">{{ t('form.successTitle') }}</p>
+    <p ref="successTitle" class="c-title" tabindex="-1">{{ t('form.successTitle') }}</p>
     <p class="c-body">{{ t('form.successBody') }}</p>
   </div>
 
@@ -82,6 +90,7 @@ async function submit() {
       </button>
     </div>
     <p v-if="error" id="signup-error" class="c-form-error" role="alert">{{ error }}</p>
+    <p class="sr-only" aria-live="polite">{{ status === 'loading' ? t('form.loading') : '' }}</p>
     <p id="signup-note" class="c-caption note">
       {{ t('form.privacyLead') }} ·
       <RouterLink :to="privacyRoute" class="c-link">{{ t('form.privacyLink') }}</RouterLink>

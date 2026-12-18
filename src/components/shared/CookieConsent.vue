@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute } from 'vue-router'
 
@@ -12,6 +12,7 @@ const route = useRoute()
 const consent = useConsent()
 const dialog = ref<HTMLDialogElement | null>(null)
 const draftChoices = ref<Record<string, boolean>>({})
+const banner = ref<HTMLElement | null>(null)
 
 const showBanner = computed(() => consent.isReady.value && !consent.hasDecision.value)
 const privacyRoute = computed(() => buildPagePath('privacy', (route.meta as Partial<SeoRouteMeta>).locale ?? 'fr'))
@@ -41,24 +42,28 @@ function refuseOptional() {
   closeSettings()
 }
 
+/* Bring keyboard users to the choice as soon as it appears, without scrolling the page. */
+watch(showBanner, async (visible) => {
+  if (!visible) return
+  await nextTick()
+  banner.value?.focus({ preventScroll: true })
+}, { immediate: true })
+
 onMounted(() => window.addEventListener(OPEN_CONSENT_EVENT, openSettings))
 onBeforeUnmount(() => window.removeEventListener(OPEN_CONSENT_EVENT, openSettings))
 </script>
 
 <template>
   <Transition name="consent">
-    <aside v-if="showBanner" class="c-float consent-banner" aria-live="polite" :aria-label="t('cookie.title')">
-      <span class="c-meta">{{ t('cookie.eyebrow') }}</span>
-      <h2 class="c-title consent-title">{{ t('cookie.title') }}</h2>
-      <p class="c-body consent-text">{{ t('cookie.body') }}</p>
-      <p class="c-caption consent-note">
-        {{ t('cookie.localStorageNote') }}
+    <aside v-if="showBanner" ref="banner" class="c-float consent-banner" :aria-label="t('cookie.title')" tabindex="-1" @keydown.esc="refuseOptional">
+      <p class="consent-short">
+        {{ t('cookie.short') }}
         <RouterLink :to="privacyRoute" class="c-link">{{ t('cookie.link') }}</RouterLink>
       </p>
-      <div class="consent-actions">
-        <button type="button" class="c-btn c-btn-sm" @click="refuseOptional">{{ t('cookie.refuse') }}</button>
-        <button type="button" class="c-btn c-btn-sm" @click="openSettings">{{ t('cookie.customize') }}</button>
-        <button type="button" class="c-btn c-btn-sm" @click="acceptAll">{{ t('cookie.accept') }}</button>
+      <div class="consent-bar-actions">
+        <button type="button" class="consent-more" @click="openSettings">{{ t('cookie.customize') }}</button>
+        <button type="button" class="c-btn c-btn-sm" @click="refuseOptional">{{ t('cookie.refuseShort') }}</button>
+        <button type="button" class="c-btn c-btn-sm c-btn-primary" @click="acceptAll">{{ t('cookie.acceptShort') }}</button>
       </div>
     </aside>
   </Transition>
@@ -111,12 +116,32 @@ onBeforeUnmount(() => window.removeEventListener(OPEN_CONSENT_EVENT, openSetting
 <style scoped>
 .consent-banner {
   position: fixed;
-  left: var(--space-6);
-  bottom: var(--space-6);
+  left: 50%;
+  bottom: var(--space-4);
   z-index: 120;
-  width: min(460px, calc(100vw - 2 * var(--space-6)));
-  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  width: min(880px, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  border-radius: var(--radius-pill);
+  transform: translateX(-50%);
 }
+.consent-banner:focus { outline: none; }
+.consent-banner:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.consent-short { flex: 1; min-width: 0; font-size: 15px; line-height: 1.45; color: var(--fg-2); }
+.consent-bar-actions { display: flex; flex-shrink: 0; align-items: center; gap: var(--space-2); }
+.consent-more {
+  padding: 0 var(--space-3);
+  border: 0;
+  background: none;
+  font-size: 15px;
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 40px;
+}
+.consent-more:hover { color: var(--fg); }
 .consent-title { margin-top: var(--space-2); }
 .consent-text { margin-top: var(--space-2); font-size: 15px; }
 .consent-note { margin-top: var(--space-2); }
@@ -124,7 +149,7 @@ onBeforeUnmount(() => window.removeEventListener(OPEN_CONSENT_EVENT, openSetting
 .consent-actions .c-btn { flex: 1 1 auto; }
 
 .consent-enter-active, .consent-leave-active { transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
-.consent-enter-from, .consent-leave-to { opacity: 0; transform: translateY(8px); }
+.consent-enter-from, .consent-leave-to { opacity: 0; transform: translate(-50%, 8px); }
 
 .consent-dialog {
   width: min(620px, calc(100vw - 32px));
@@ -149,6 +174,15 @@ onBeforeUnmount(() => window.removeEventListener(OPEN_CONSENT_EVENT, openSetting
 .consent-foot { margin-top: 0; padding: var(--space-4) var(--card-pad) var(--card-pad); border-top: 1px solid var(--line); }
 
 @media (max-width: 600px) {
-  .consent-banner { left: var(--space-4); right: var(--space-4); bottom: var(--space-4); width: auto; }
+  .consent-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+  .consent-short { font-size: 14px; }
+  .consent-bar-actions .c-btn { flex: 1; }
+  .consent-more { padding: 0 var(--space-1); }
 }
 </style>

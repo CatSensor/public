@@ -106,9 +106,6 @@ button.c-link { padding: 0; border: 0; background: none; font: inherit; }
 .chhead { max-width: 820px; margin: 0 0 var(--space-8) var(--card-pad); }
 .chhead .c-meta { display: block; margin-bottom: var(--space-4); }
 .chhead .c-lead { margin-top: var(--space-4); }
-@media (max-width: 600px) {
-  .chhead { margin-left: var(--space-2); }
-}
 
 /* lists inside cards */
 .c-rows > li { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
@@ -133,11 +130,11 @@ button.c-link { padding: 0; border: 0; background: none; font: inherit; }
 .c-chart-head.is-out .c-figure { color: var(--amber); }
 .c-chart { display: block; width: 100%; height: auto; overflow: visible; }
 .c-chart-grid { stroke: var(--fg); stroke-opacity: 0.08; stroke-width: 1; }
-.c-chart-band { fill: var(--mint); }
+.c-chart-band { fill: var(--mint); stroke: var(--signal); stroke-opacity: 0.45; stroke-dasharray: 3 3; }
 .c-chart-line { fill: none; stroke: var(--signal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .c-chart-dot { fill: var(--signal); }
 .c-chart-dot-out { fill: var(--amber); }
-.c-chart-axis { font-family: var(--font-mono); font-size: 11px; fill: var(--fg-3); }
+.c-chart-axis { font-family: var(--font-mono); font-size: 12px; fill: var(--fg-3); }
 
 /* ---------- phone app ---------- */
 .c-phone { width: 264px; padding: 10px; border-radius: 44px; background: var(--fg); }
@@ -188,6 +185,7 @@ button.c-link { padding: 0; border: 0; background: none; font: inherit; }
 .c-forest .c-form-error { color: #f2b38a; }
 @media (max-width: 600px) {
   .c-form-row { flex-direction: column; }
+  .c-form-row .c-input { flex: none; }
   .c-form-row .c-btn { width: 100%; }
 }
 

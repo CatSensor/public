@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute } from 'vue-router'
 
@@ -33,6 +33,14 @@ const directRows = computed(() => tm('contact.direct.rows') as DirectRow[])
 const form = reactive({ name: '', email: '', subject: subjects.value[0] ?? '', message: '', website: '' })
 const errors = reactive<Record<Field, string>>({ name: '', email: '', message: '' })
 const status = ref<Status>('idle')
+const doneTitle = ref<HTMLElement | null>(null)
+
+/* The form is replaced by a message: move focus there so it is not lost. */
+watch(status, async (value) => {
+  if (value !== 'sent' && value !== 'mailto') return
+  await nextTick()
+  doneTitle.value?.focus()
+})
 const submitError = ref('')
 
 function validate() {
@@ -112,13 +120,14 @@ function reset() {
     <div class="c-grid">
       <div class="c-card c-span-7">
         <div v-if="status === 'sent' || status === 'mailto'" class="done" role="status">
-          <h2 class="c-title">{{ status === 'sent' ? t('contact.form.successTitle') : t('contact.form.mailtoTitle') }}</h2>
+          <h2 ref="doneTitle" class="c-title" tabindex="-1">{{ status === 'sent' ? t('contact.form.successTitle') : t('contact.form.mailtoTitle') }}</h2>
           <p class="c-body">{{ status === 'sent' ? t('contact.form.successBody') : t('contact.form.mailtoBody') }}</p>
           <div><button type="button" class="c-btn" @click="reset">{{ t('contact.form.another') }}</button></div>
         </div>
 
         <form v-else class="c-form contact-form" novalidate @submit.prevent="submit">
           <h2 class="c-title">{{ t('contact.form.title') }}</h2>
+          <p class="c-caption">{{ t('contact.form.allRequired') }}</p>
 
           <div class="fields-2">
             <div class="field">
@@ -131,6 +140,7 @@ function reset() {
                 name="name"
                 autocomplete="name"
                 :aria-invalid="errors.name ? 'true' : undefined"
+                aria-required="true"
                 :aria-describedby="errors.name ? 'contact-name-error' : undefined"
               />
               <p v-if="errors.name" id="contact-name-error" class="c-form-error">{{ errors.name }}</p>
@@ -146,6 +156,7 @@ function reset() {
                 autocomplete="email"
                 :placeholder="t('contact.form.emailPlaceholder')"
                 :aria-invalid="errors.email ? 'true' : undefined"
+                aria-required="true"
                 :aria-describedby="errors.email ? 'contact-email-error' : undefined"
               />
               <p v-if="errors.email" id="contact-email-error" class="c-form-error">{{ errors.email }}</p>
@@ -172,6 +183,7 @@ function reset() {
               rows="7"
               :placeholder="t('contact.form.messagePlaceholder')"
               :aria-invalid="errors.message ? 'true' : undefined"
+              aria-required="true"
               :aria-describedby="errors.message ? 'contact-message-error' : undefined"
             ></textarea>
             <p v-if="errors.message" id="contact-message-error" class="c-form-error">{{ errors.message }}</p>
@@ -192,6 +204,7 @@ function reset() {
             </p>
           </div>
           <p v-if="submitError" class="c-form-error" role="alert">{{ submitError }}</p>
+          <p class="sr-only" aria-live="polite">{{ status === 'sending' ? t('contact.form.sending') : '' }}</p>
         </form>
       </div>
 

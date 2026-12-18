@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "CatSensor | Le bilan de santé de votre chat, à chaque repas",
+    "title": "CatSensor | Le suivi de santé de votre chat, à chaque repas",
     "description": "CatSensor pèse votre chat et suit sa composition corporelle à chaque repas, pour rendre visibles les changements entre deux visites chez le vétérinaire."
   },
   "nav": {
@@ -34,8 +34,8 @@
   "hero": {
     "meta": "Suivi de santé féline, à la maison",
     "lead": "Ce n'est pas une gamelle.",
-    "strong": "C'est son bilan de santé, à chaque repas.",
-    "body": "CatSensor pèse votre chat et suit sa composition corporelle pendant qu'il mange, pour rendre visibles les changements qu'il cache.",
+    "strong": "C'est le suivi de sa santé, à chaque repas.",
+    "body": "CatSensor pèse votre chat pendant qu'il mange et suit l'évolution de sa composition corporelle, pour rendre visibles les changements qu'il cache.",
     "primary": "Suivre le développement",
     "secondary": "Lire l'histoire",
     "example": "Écran d'exemple, valeurs illustratives"
@@ -48,15 +48,15 @@
     "readings": [
       {
         "label": "Hydratation",
-        "value": "64 %"
+        "value": "stable"
       },
       {
         "label": "Masse musculaire",
-        "value": "38 %"
+        "value": "stable"
       },
       {
         "label": "Masse grasse",
-        "value": "21 %"
+        "value": "stable"
       }
     ],
     "floatWeight": "Poids",
@@ -163,12 +163,12 @@
           "value": "4,62 kg"
         },
         {
-          "text": "Suit son hydratation",
-          "value": "64 %"
+          "text": "Suit la tendance de son hydratation",
+          "value": "stable"
         },
         {
-          "text": "Suit sa masse musculaire et sa masse grasse",
-          "value": "38 % · 21 %"
+          "text": "Suit la tendance de sa masse musculaire et de sa masse grasse",
+          "value": "stable"
         },
         {
           "text": "Signale ce qui sort de sa plage habituelle",
@@ -197,15 +197,15 @@
         "body": "À chaque repas, sans manipulation."
       },
       {
-        "title": "Elle lit sa composition corporelle",
-        "body": "La bio-impédance mesure la résistance électrique pour suivre l'hydratation, la masse musculaire et la masse grasse."
+        "title": "Elle suit sa composition corporelle",
+        "body": "La bio-impédance mesure la résistance électrique du corps. Nous l'étudions pour suivre les tendances de l'hydratation et de la masse musculaire ; sa précision chez le chat reste à valider."
       }
     ]
   },
   "vet": {
     "label": "05 · pour le vétérinaire",
     "lead": "Arrivez au rendez-vous",
-    "strong": "avec des données, pas des impressions",
+    "strong": "avec un historique à montrer",
     "body": "Exportez l'historique complet en un clic : des courbes sur 30 jours, 90 jours et sur l'année.",
     "periods": [
       {
@@ -223,28 +223,28 @@
     ],
     "report": {
       "title": "Rapport de suivi · Mochi",
-      "period": "90 derniers jours",
+      "period": "30 derniers jours",
       "chartLabel": "Poids sur la période, stable dans sa plage habituelle",
       "head": [
         "Indicateur",
-        "Moyenne",
+        "Sur la période",
         "Plage habituelle"
       ],
       "rows": [
         [
           "Poids",
-          "4,61 kg",
-          "4,52 à 4,70 kg"
+          "4,61 kg en moyenne",
+          "dans sa plage"
         ],
         [
           "Hydratation",
-          "64 %",
-          "61 à 67 %"
+          "stable",
+          "dans sa plage"
         ],
         [
           "Masse musculaire",
-          "38 %",
-          "36 à 40 %"
+          "stable",
+          "dans sa plage"
         ]
       ],
       "caption": "Exemple illustratif. Outil de suivi du bien-être, ne pose aucun diagnostic."
@@ -360,7 +360,8 @@
       "mailtoBody": "Votre message y est prêt. Envoyez-le pour qu'il nous parvienne.",
       "another": "Écrire un autre message",
       "privacyLead": "Nous utilisons ces renseignements uniquement pour répondre à votre message.",
-      "privacyLink": "Politique de confidentialité"
+      "privacyLink": "Politique de confidentialité",
+      "allRequired": "Tous les champs sont obligatoires."
     },
     "direct": {
       "title": "Écrire directement",
@@ -410,13 +411,11 @@
         {
           "name": "Samuel Courchesne",
           "role": "Cofondateur",
-          "bio": "Samuel développe la partie logicielle embarquée de notre prototype, assure l'intégration IoT de CatSensor et prend également en charge le portail de paiement.",
           "quote": "Je suis déterminé et passionné. Ma vision pour CatSensor me pousse à aller plus loin. Je veux contribuer à créer un outil fiable qui aide les propriétaires à mieux comprendre la santé de leur chat."
         },
         {
           "name": "William Beaudin",
           "role": "Cofondateur",
-          "bio": "William s'occupe de la partie technique et des relations publiques pour faire avancer CatSensor côté produit et sur le terrain.",
           "quote": "J'ai envie de bâtir quelque chose de simple, fiable et réellement utile pour les propriétaires de chats. Chaque étape nous rapproche d'un CatSensor qui s'intègre naturellement à leur quotidien."
         }
       ]
@@ -437,8 +436,8 @@
           "body": "La mesure se fait pendant le repas, sans changer ses habitudes."
         },
         {
-          "meta": "fiable",
-          "body": "Validé avec des vétérinaires et des propriétaires de chats."
+          "meta": "rigoureux",
+          "body": "Conçu avec l'avis de vétérinaires et de propriétaires de chats. La validation technique est en cours."
         }
       ]
     },
@@ -630,6 +629,9 @@
         "title": "Analytique",
         "description": "Autorise Google Analytics (G-ZFBCVKM1V1) à mesurer les pages vues et l'utilisation du site. Google peut créer des témoins analytiques et traiter des données techniques d'utilisation."
       }
-    }
+    },
+    "short": "Avec votre accord, Google Analytics nous aide à comprendre l'utilisation du site. Rien n'est activé sans votre permission.",
+    "refuseShort": "Refuser",
+    "acceptShort": "Accepter"
   }
 }

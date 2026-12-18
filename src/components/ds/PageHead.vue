@@ -16,7 +16,7 @@ withDefaults(defineProps<{ label: string; lead: string; strong?: string; body?: 
 </template>
 
 <style scoped>
-.pagehead { padding: var(--hero-pad); }
+.pagehead { padding: var(--hero-pad) var(--card-pad); }
 .pagehead .c-meta { display: block; }
 .pagehead .c-hero { max-width: 980px; margin-top: var(--space-6); }
 .pagehead .c-lead { margin-top: var(--space-6); max-width: 44rem; }

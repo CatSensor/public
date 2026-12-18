@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "CatSensor | Your cat's health check, at every meal",
+    "title": "CatSensor | Your cat's health tracking, at every meal",
     "description": "CatSensor weighs your cat and tracks its body composition at every meal, so you can see slow changes between vet visits."
   },
   "nav": {
@@ -34,8 +34,8 @@
   "hero": {
     "meta": "Feline health monitoring, at home",
     "lead": "It isn't a bowl.",
-    "strong": "It's a health check, at every meal.",
-    "body": "CatSensor weighs your cat and tracks its body composition while it eats, so the changes it hides become visible.",
+    "strong": "It's tracking its health, at every meal.",
+    "body": "CatSensor weighs your cat while it eats and follows how its body composition changes, so the changes it hides become visible.",
     "primary": "Follow development",
     "secondary": "Read the story",
     "example": "Example screen, illustrative values"
@@ -48,15 +48,15 @@
     "readings": [
       {
         "label": "Hydration",
-        "value": "64%"
+        "value": "steady"
       },
       {
         "label": "Muscle mass",
-        "value": "38%"
+        "value": "steady"
       },
       {
         "label": "Body fat",
-        "value": "21%"
+        "value": "steady"
       }
     ],
     "floatWeight": "Weight",
@@ -163,12 +163,12 @@
           "value": "4.62 kg"
         },
         {
-          "text": "Tracks its hydration",
-          "value": "64%"
+          "text": "Follows the trend of its hydration",
+          "value": "steady"
         },
         {
-          "text": "Tracks its muscle mass and body fat",
-          "value": "38% · 21%"
+          "text": "Follows the trend of its muscle mass and body fat",
+          "value": "steady"
         },
         {
           "text": "Flags what leaves its usual range",
@@ -197,15 +197,15 @@
         "body": "At every meal, with nothing to handle."
       },
       {
-        "title": "It reads its body composition",
-        "body": "Bio-impedance measures electrical resistance to track hydration, muscle mass and body fat."
+        "title": "It follows its body composition",
+        "body": "Bio-impedance measures the body's electrical resistance. We are studying it to follow trends in hydration and muscle mass; its accuracy in cats is still to be validated."
       }
     ]
   },
   "vet": {
     "label": "05 · for the veterinarian",
     "lead": "Arrive at the appointment",
-    "strong": "with data, not impressions",
+    "strong": "with a history to show",
     "body": "Export the full history in one click: curves over 30 days, 90 days and the year.",
     "periods": [
       {
@@ -223,28 +223,28 @@
     ],
     "report": {
       "title": "Monitoring report · Mochi",
-      "period": "last 90 days",
+      "period": "last 30 days",
       "chartLabel": "Weight over the period, steady within its usual range",
       "head": [
         "Indicator",
-        "Average",
+        "Over the period",
         "Usual range"
       ],
       "rows": [
         [
           "Weight",
-          "4.61 kg",
-          "4.52 to 4.70 kg"
+          "4.61 kg on average",
+          "within range"
         ],
         [
           "Hydration",
-          "64%",
-          "61 to 67%"
+          "steady",
+          "within range"
         ],
         [
           "Muscle mass",
-          "38%",
-          "36 to 40%"
+          "steady",
+          "within range"
         ]
       ],
       "caption": "Illustrative example. A wellness-monitoring tool, it does not diagnose."
@@ -360,7 +360,8 @@
       "mailtoBody": "Your message is ready there. Send it so it reaches us.",
       "another": "Write another message",
       "privacyLead": "We use this information only to answer your message.",
-      "privacyLink": "Privacy policy"
+      "privacyLink": "Privacy policy",
+      "allRequired": "All fields are required."
     },
     "direct": {
       "title": "Write directly",
@@ -410,13 +411,11 @@
         {
           "name": "Samuel Courchesne",
           "role": "Co-founder",
-          "bio": "Samuel develops the embedded software for our prototype, leads CatSensor's IoT integration, and also builds the payment portal.",
           "quote": "I am determined and passionate. My vision for CatSensor pushes me to go further. I want to help build a reliable tool that helps owners better understand their cat's health."
         },
         {
           "name": "William Beaudin",
           "role": "Co-founder",
-          "bio": "William handles the technical side and public relations to move CatSensor forward both in product execution and in the field.",
           "quote": "I want to build something simple, reliable, and genuinely useful for cat owners. Every step brings us closer to a CatSensor that naturally fits into their everyday lives."
         }
       ]
@@ -437,8 +436,8 @@
           "body": "The reading happens during the meal, without changing its habits."
         },
         {
-          "meta": "reliable",
-          "body": "Validated with veterinarians and cat owners."
+          "meta": "rigorous",
+          "body": "Designed with input from veterinarians and cat owners. Technical validation is under way."
         }
       ]
     },
@@ -630,6 +629,9 @@
         "title": "Analytics",
         "description": "Allows Google Analytics (G-ZFBCVKM1V1) to measure page views and site usage. Google may set analytics cookies and process technical usage data."
       }
-    }
+    },
+    "short": "With your consent, Google Analytics helps us understand how the site is used. Nothing is turned on without your permission.",
+    "refuseShort": "Refuse",
+    "acceptShort": "Accept"
   }
 }

@@ -65,7 +65,7 @@ function openCookieSettings() {
   border-top: 1px solid var(--line);
 }
 .foot-notice { max-width: 640px; }
-.foot-nav { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--space-3) var(--space-8); }
+.foot-nav { display: grid; grid-template-columns: repeat(2, max-content); align-content: start; gap: var(--space-3) var(--space-8); }
 .foot-nav a, .foot-nav button {
   padding: 0;
   border: 0;

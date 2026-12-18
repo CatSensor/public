@@ -14,6 +14,7 @@ const route = useRoute()
 const { toggleLocale } = useLocale()
 
 const isMenuOpen = ref(false)
+const menuToggle = ref<HTMLButtonElement | null>(null)
 const isScrolled = ref(false)
 const navLinks = computed(() => tm('nav.links') as NavLink[])
 const locale = computed(() => (route.meta as Partial<SeoRouteMeta>).locale ?? 'fr')
@@ -30,7 +31,10 @@ function closeMenu() {
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') closeMenu()
+  if (event.key !== 'Escape' || !isMenuOpen.value) return
+  const focusWasInMenu = document.getElementById('mobile-nav')?.contains(document.activeElement)
+  closeMenu()
+  if (focusWasInMenu) menuToggle.value?.focus()
 }
 
 watch(() => route.fullPath, closeMenu)
@@ -71,6 +75,7 @@ onBeforeUnmount(() => {
           :class="['lang-it', { 'is-current': locale === code }]"
           :aria-pressed="locale === code"
           :lang="code"
+          :aria-label="code === 'fr' ? 'Français' : 'English'"
           @click="locale !== code && toggleLocale()"
         >
           {{ code.toUpperCase() }}
@@ -81,6 +86,7 @@ onBeforeUnmount(() => {
 
       <button
         type="button"
+        ref="menuToggle"
         class="c-btn c-btn-sm nav-toggle"
         :aria-expanded="isMenuOpen"
         aria-controls="mobile-nav"
@@ -194,5 +200,8 @@ onBeforeUnmount(() => {
 }
 @media (min-width: 1041px) {
   .mobile-nav { display: none !important; }
+}
+@media (max-width: 359px) {
+  .wm span { display: none; }
 }
 </style>

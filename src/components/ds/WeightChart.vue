@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 /*
@@ -23,6 +23,24 @@ const props = withDefaults(
 
 const { t, locale } = useI18n()
 
+/*
+ * The SVG is drawn at its rendered width, so axis labels stay at their real
+ * CSS size on a phone instead of shrinking with the viewBox.
+ */
+const svg = ref<SVGSVGElement | null>(null)
+const measured = ref<number | null>(null)
+let observer: ResizeObserver | undefined
+
+onMounted(() => {
+  if (!svg.value || typeof ResizeObserver === 'undefined') return
+  observer = new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width)
+    if (width > 0) measured.value = width
+  })
+  observer.observe(svg.value)
+})
+onBeforeUnmount(() => observer?.disconnect())
+
 const USUAL_LOW = 4.52
 const USUAL_HIGH = 4.7
 const MIN = 4.3
@@ -30,7 +48,7 @@ const MAX = 4.8
 
 const chart = computed(() => {
   const data = SERIES[props.series]
-  const W = props.width
+  const W = measured.value ?? props.width
   const H = props.height
   const L = 52
   const R = W - 8
@@ -60,6 +78,9 @@ const chart = computed(() => {
       label: `${v.toFixed(1).replace('.', decimal)} kg`,
     })),
     path,
+    width: W,
+    /* Below this width the two time labels would collide. */
+    showTime: W >= 320,
     left: L,
     right: R,
     axisY: H - 8,
@@ -71,7 +92,7 @@ const chart = computed(() => {
 </script>
 
 <template>
-  <svg class="c-chart" :viewBox="`0 0 ${width} ${height}`" role="img" :aria-label="label">
+  <svg ref="svg" class="c-chart" :viewBox="`0 0 ${chart.width} ${height}`" role="img" :aria-label="label">
     <rect class="c-chart-band" :x="chart.band.x" :y="chart.band.y" :width="chart.band.width" :height="chart.band.height" rx="4" />
     <template v-for="line in chart.grid" :key="line.y">
       <line class="c-chart-grid" :x1="chart.left" :x2="chart.right" :y1="line.y" :y2="line.y" />
@@ -86,7 +107,9 @@ const chart = computed(() => {
       :cy="dot.cy.toFixed(1)"
       r="4"
     />
-    <text class="c-chart-axis" text-anchor="start" :x="chart.left" :y="chart.axisY">{{ t('chart.start') }}</text>
-    <text class="c-chart-axis" text-anchor="end" :x="chart.right" :y="chart.axisY">{{ t('chart.end') }}</text>
+    <template v-if="chart.showTime">
+      <text class="c-chart-axis" text-anchor="start" :x="chart.left" :y="chart.axisY">{{ t('chart.start') }}</text>
+      <text class="c-chart-axis" text-anchor="end" :x="chart.right" :y="chart.axisY">{{ t('chart.end') }}</text>
+    </template>
   </svg>
 </template>

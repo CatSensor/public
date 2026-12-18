@@ -7,7 +7,7 @@ import PageHead from '@/components/ds/PageHead.vue'
 import PartnersGrid from '@/components/ds/PartnersGrid.vue'
 import { usePageSeo } from '@/composables/usePageSeo'
 
-type Member = { name: string; role: string; bio: string; quote: string }
+type Member = { name: string; role: string; quote: string }
 type Principle = { meta: string; body: string }
 type Milestone = { period: string; title: string; summary: string; details: string[]; proofUrl?: string; proofLabel?: string }
 
@@ -31,7 +31,6 @@ const quote = (text: string) => (locale.value === 'fr' ? `« ${text} »` : `“$
         <div>
           <span class="c-meta block">{{ member.role }}</span>
           <h3 class="c-title gap-2">{{ member.name }}</h3>
-          <p class="c-body gap-3">{{ member.bio }}</p>
         </div>
         <blockquote class="c-tile member-quote">
           <p>{{ quote(member.quote) }}</p>
@@ -102,6 +101,7 @@ const quote = (text: string) => (locale.value === 'fr' ? `« ${text} »` : `“$
 .milestone:not(:first-child) { padding-top: var(--space-8); }
 .milestone:not(:last-child) { padding-bottom: var(--space-8); }
 .milestone-date { padding-top: 6px; }
+.timeline .c-body { max-width: 64ch; }
 .milestone-details { margin-top: var(--space-4); }
 .milestone-details li { position: relative; padding-left: var(--space-6); font-size: 15px; }
 .milestone-details li + li { margin-top: var(--space-2); }

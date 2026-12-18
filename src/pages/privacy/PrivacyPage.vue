@@ -13,10 +13,8 @@ usePageSeo()
 
 const { t, tm } = useI18n()
 
-/* Two cards per row with varied widths, so the policy reads as a set and not a wall. */
-const SPANS = [7, 5, 5, 7, 6, 6, 6, 6]
-
-const cards = computed(() => (tm('privacy.cards') as PolicyCard[]).map((card, index) => ({ ...card, span: SPANS[index] ?? 6 })))
+/* One readable column: policy cards have uneven lengths, so pairs leave holes. */
+const cards = computed(() => tm('privacy.cards') as PolicyCard[])
 const commitments = computed(() => tm('privacy.commitments.items') as Commitment[])
 const pad = (n: number) => String(n + 1).padStart(2, '0')
 </script>
@@ -28,7 +26,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0')
 
   <section class="ch policy" :aria-label="t('privacy.hero.meta')">
     <div class="c-grid">
-      <article v-for="(card, index) in cards" :key="card.title" v-reveal :class="['c-card', `c-span-${card.span}`]">
+      <article v-for="(card, index) in cards" :key="card.title" v-reveal class="c-card c-span-8">
         <span class="c-meta">{{ pad(index) }}</span>
         <h2 class="c-title card-title">{{ card.title }}</h2>
         <ul class="c-rows card-rows">

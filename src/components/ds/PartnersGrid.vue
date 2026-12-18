@@ -21,7 +21,7 @@ const partners = computed(() =>
     <li v-for="partner in partners" :key="partner.key" v-reveal class="c-card c-span-3 partner">
       <a :href="partner.url" target="_blank" rel="noopener noreferrer" class="partner-link">
         <span class="partner-mark">
-          <img :src="partner.logo" :alt="t('partners.logoAlt', { name: partner.name })" loading="lazy" decoding="async" />
+          <img :src="partner.logo" :alt="t('partners.logoAlt', { name: partner.name })" decoding="async" />
         </span>
         <span>
           <span class="partner-name">{{ partner.name }}</span>
@@ -59,6 +59,6 @@ const partners = computed(() =>
 }
 .partner-link:hover { background: var(--surface-raised); }
 .partner-link:hover .partner-mark img { filter: none; opacity: 1; }
-.partner-name { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
-.partner-host { display: block; margin-top: var(--space-1); }
+.partner-name { display: block; min-height: 2.6em; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.partner-host { display: block; margin-top: var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

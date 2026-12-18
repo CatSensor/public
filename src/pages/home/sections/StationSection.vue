@@ -15,7 +15,7 @@ const parts = computed(() => tm('station.parts') as Part[])
     <ChapterHead id="station-title" :label="t('station.label')" :lead="t('station.lead')" :strong="t('station.strong')" />
     <div class="c-grid">
       <!-- Photo to come: the station alone, three-quarter view from slightly above, 4:3, background #fbfaf8. -->
-      <div v-reveal class="c-slot c-span-7 station-slot" role="img" :aria-label="t('station.slotLabel')"></div>
+      <div v-reveal class="c-slot c-span-7 station-slot" aria-hidden="true"></div>
       <div v-reveal class="c-card c-span-5">
         <ol class="c-rows">
           <li v-for="part in parts" :key="part.title">
