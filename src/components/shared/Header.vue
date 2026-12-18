@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <RouterLink :to="toHome('#cta')" class="c-btn c-btn-primary c-btn-sm nav-cta">{{ t('nav.follow') }}</RouterLink>
+      <RouterLink :to="{ hash: '#cta' }" class="c-btn c-btn-primary c-btn-sm nav-cta">{{ t('nav.follow') }}</RouterLink>
 
       <button
         type="button"
@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
             <RouterLink :to="contactPath" class="mobile-nav-it" @click="closeMenu">{{ t('nav.contact') }}</RouterLink>
           </li>
         </ul>
-        <RouterLink :to="toHome('#cta')" class="c-btn c-btn-primary mobile-nav-cta" @click="closeMenu">
+        <RouterLink :to="{ hash: '#cta' }" class="c-btn c-btn-primary mobile-nav-cta" @click="closeMenu">
           {{ t('nav.follow') }}
         </RouterLink>
       </nav>

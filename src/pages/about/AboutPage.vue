@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterLink, useRoute } from 'vue-router'
 
 import ChapterHead from '@/components/ds/ChapterHead.vue'
 import PageHead from '@/components/ds/PageHead.vue'
 import PartnersGrid from '@/components/ds/PartnersGrid.vue'
 import { usePageSeo } from '@/composables/usePageSeo'
-import { buildPagePath, type SeoRouteMeta } from '@/router/route'
 
 type Member = { name: string; role: string; bio: string; quote: string }
 type Principle = { meta: string; body: string }
@@ -16,8 +14,6 @@ type Milestone = { period: string; title: string; summary: string; details: stri
 usePageSeo()
 
 const { t, tm, locale } = useI18n()
-const route = useRoute()
-const homePath = computed(() => buildPagePath('home', (route.meta as Partial<SeoRouteMeta>).locale ?? 'fr'))
 
 const members = computed(() => tm('about.team.members') as Member[])
 const principles = computed(() => tm('about.approach.principles') as Principle[])
@@ -92,18 +88,6 @@ const quote = (text: string) => (locale.value === 'fr' ? `« ${text} »` : `“$
     <PartnersGrid />
   </section>
 
-  <section class="ch">
-    <div v-reveal class="c-card c-forest close">
-      <div>
-        <h2 class="c-title">{{ t('about.close.title') }}</h2>
-        <p class="c-body gap-2">{{ t('about.close.body') }}</p>
-      </div>
-      <div class="c-acts">
-        <RouterLink :to="{ path: homePath, hash: '#cta' }" class="c-btn c-btn-primary">{{ t('about.close.primary') }}</RouterLink>
-        <RouterLink :to="{ path: homePath, hash: '#donation' }" class="c-btn">{{ t('about.close.secondary') }}</RouterLink>
-      </div>
-    </div>
-  </section>
 </template>
 
 <style scoped>
@@ -135,7 +119,6 @@ const quote = (text: string) => (locale.value === 'fr' ? `« ${text} »` : `“$
 .milestone-proof { display: inline-block; margin-top: var(--space-4); font-size: 15px; font-weight: 500; }
 
 
-.close { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-8); }
 
 @media (max-width: 760px) {
   .milestone { grid-template-columns: 1fr; }

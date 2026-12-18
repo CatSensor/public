@@ -305,36 +305,10 @@
     "newTab": "opens in a new tab",
     "logoAlt": "{name} logo"
   },
-  "next": {
-    "label": "08 · what comes next",
-    "lead": "CatSensor is in development.",
-    "strong": "You can be part of it.",
-    "access": {
-      "title": "Early access",
-      "body": "Be among the first to know your cat is well."
-    },
-    "support": {
-      "title": "Support the project",
-      "body": "Donations go through our Zeffy form and can qualify for a tax receipt of about 25%.",
-      "fieldsLead": "To receive the receipt, enter in the form",
-      "fields": [
-        {
-          "field": "Dedicated donation for",
-          "value": "HUB"
-        },
-        {
-          "field": "Length of the commitment",
-          "value": "1 year (one-time donation)"
-        },
-        {
-          "field": "Comments",
-          "value": "Bourse entrepreneuriale Parcours Startup - CatSensor"
-        }
-      ],
-      "foot": "Zeffy then offers an optional contribution at checkout.",
-      "button": "Donate with Zeffy",
-      "newTab": "opens in a new tab"
-    }
+  "follow": {
+    "meta": "early access",
+    "title": "Follow development",
+    "body": "CatSensor is in development. Get project news and be among the first to try it."
   },
   "form": {
     "label": "Your email address",
@@ -522,12 +496,6 @@
     },
     "partners": {
       "label": "04 · our partners"
-    },
-    "close": {
-      "title": "Follow what comes next",
-      "body": "Join early access, or support the project while it is in development.",
-      "primary": "Get early access",
-      "secondary": "Support the project"
     }
   },
   "privacy": {

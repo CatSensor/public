@@ -3,7 +3,6 @@ import { usePageSeo } from '@/composables/usePageSeo'
 import DifferenceSection from '@/pages/home/sections/DifferenceSection.vue'
 import HeroSection from '@/pages/home/sections/HeroSection.vue'
 import IdeaSection from '@/pages/home/sections/IdeaSection.vue'
-import NextSection from '@/pages/home/sections/NextSection.vue'
 import PartnersSection from '@/pages/home/sections/PartnersSection.vue'
 import ProblemSection from '@/pages/home/sections/ProblemSection.vue'
 import StationSection from '@/pages/home/sections/StationSection.vue'
@@ -22,5 +21,4 @@ usePageSeo()
   <VetSection />
   <StorySection />
   <PartnersSection />
-  <NextSection />
 </template>

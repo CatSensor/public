@@ -305,36 +305,10 @@
     "newTab": "s'ouvre dans un nouvel onglet",
     "logoAlt": "Logo de {name}"
   },
-  "next": {
-    "label": "08 · la suite",
-    "lead": "CatSensor est en développement.",
-    "strong": "Vous pouvez en faire partie.",
-    "access": {
-      "title": "Accès anticipé",
-      "body": "Soyez parmi les premiers à savoir que votre chat va bien."
-    },
-    "support": {
-      "title": "Soutenir le projet",
-      "body": "Un don passe par notre formulaire Zeffy et peut donner droit à un reçu fiscal d'environ 25 %.",
-      "fieldsLead": "Pour obtenir le reçu, indiquez dans le formulaire",
-      "fields": [
-        {
-          "field": "Don dédié pour",
-          "value": "HUB"
-        },
-        {
-          "field": "Durée de l'engagement",
-          "value": "1 an (don unique)"
-        },
-        {
-          "field": "Commentaires",
-          "value": "Bourse entrepreneuriale Parcours Startup - CatSensor"
-        }
-      ],
-      "foot": "Zeffy propose ensuite une contribution facultative au moment du paiement.",
-      "button": "Faire un don avec Zeffy",
-      "newTab": "s'ouvre dans un nouvel onglet"
-    }
+  "follow": {
+    "meta": "accès anticipé",
+    "title": "Suivre le développement",
+    "body": "CatSensor est en développement. Recevez les nouvelles du projet et soyez parmi les premiers à l'essayer."
   },
   "form": {
     "label": "Votre adresse courriel",
@@ -522,12 +496,6 @@
     },
     "partners": {
       "label": "04 · nos partenaires"
-    },
-    "close": {
-      "title": "Suivez la suite",
-      "body": "Inscrivez-vous à l'accès anticipé ou soutenez le projet pendant son développement.",
-      "primary": "Obtenir l'accès anticipé",
-      "secondary": "Soutenir le projet"
     }
   },
   "privacy": {
