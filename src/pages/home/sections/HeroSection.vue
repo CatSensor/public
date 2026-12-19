@@ -83,4 +83,24 @@ const { t } = useI18n()
   .vis-float-weight { left: 96px; top: 500px; width: 168px; }
   .vis-float-meal { right: 92px; top: 96px; width: 176px; }
 }
+
+/*
+ * The one orchestrated moment: the copy rises line by line, then the phone,
+ * its curve draws and its readings slide into place, then the two notes land.
+ * Reduced motion turns all of it off in app.css.
+ */
+.hero-copy > * { animation: c-rise 700ms var(--ease) both; }
+.hero-copy > :nth-child(2) { animation-delay: 80ms; }
+.hero-copy > :nth-child(3) { animation-delay: 160ms; }
+.hero-copy > :nth-child(4) { animation-delay: 240ms; }
+.disc { animation: c-fade 900ms var(--ease) 100ms both; }
+.vis-phone { animation: c-rise 900ms var(--ease) 200ms both; }
+.vis-phone :deep(.c-chart-line) { animation: c-draw 1400ms var(--ease) 600ms both; }
+.vis-phone :deep(.c-chart-dot) { animation: c-fade 400ms var(--ease) 1800ms both; }
+.vis-phone :deep(.c-range b) { animation: c-slide 800ms var(--ease) 900ms both; }
+.vis-phone :deep(li:nth-child(2) .c-range b) { animation-delay: 1000ms; }
+.vis-phone :deep(li:nth-child(3) .c-range b) { animation-delay: 1100ms; }
+.vis-float-meal { animation: c-rise 700ms var(--ease) 1100ms both; }
+.vis-float-weight { animation: c-rise 700ms var(--ease) 1300ms both; }
+.vis-caption { animation: c-fade 700ms var(--ease) 1400ms both; }
 </style>

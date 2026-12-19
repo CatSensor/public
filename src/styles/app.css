@@ -194,6 +194,43 @@ button.c-link { padding: 0; border: 0; background: none; font: inherit; }
 .is-reveal-pending { opacity: 0; transform: translateY(8px); }
 .is-revealed { opacity: 1; transform: none; transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
 
+/*
+ * Inside a card being revealed: list rows follow the card in order, a chart
+ * line draws itself, then its dots land. --reveal-delay is the card's own
+ * place in the stagger, set by v-reveal.
+ */
+.c-chart-line { stroke-dasharray: 1; }
+.is-reveal-pending .c-chart-line { stroke-dashoffset: 1; }
+.is-revealed .c-chart-line { transition: stroke-dashoffset 1400ms var(--ease) calc(var(--reveal-delay, 0ms) + 200ms); }
+.is-reveal-pending :is(.c-chart-band, .c-chart-dot, .c-chart-dot-out) { opacity: 0; }
+.is-revealed .c-chart-band { transition: opacity 600ms var(--ease) var(--reveal-delay, 0ms); }
+.is-revealed :is(.c-chart-dot, .c-chart-dot-out) { transition: opacity 400ms var(--ease) calc(var(--reveal-delay, 0ms) + 1300ms); }
+
+.is-reveal-pending :is(.c-rows, .c-compare-list, .c-day-cards, .seen) > li { opacity: 0; transform: translateY(8px); }
+.is-reveal-pending .c-compare-table tbody tr { opacity: 0; }
+.is-revealed .c-compare-table tbody tr { transition: opacity 500ms var(--ease); transition-delay: calc(var(--reveal-delay, 0ms) + 200ms + var(--row, 0) * 90ms); }
+.c-compare-table tbody tr:nth-child(2) { --row: 1; } .c-compare-table tbody tr:nth-child(3) { --row: 2; } .c-compare-table tbody tr:nth-child(4) { --row: 3; } .c-compare-table tbody tr:nth-child(5) { --row: 4; } .c-compare-table tbody tr:nth-child(6) { --row: 5; }
+.is-revealed :is(.c-rows, .c-compare-list, .c-day-cards, .seen) > li {
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 150ms + var(--row, 0) * 70ms);
+}
+:is(.c-rows, .c-compare-list, .c-day-cards, .seen) > li:nth-child(2) { --row: 1; }
+:is(.c-rows, .c-compare-list, .c-day-cards, .seen) > li:nth-child(3) { --row: 2; }
+:is(.c-rows, .c-compare-list, .c-day-cards, .seen) > li:nth-child(4) { --row: 3; }
+:is(.c-rows, .c-compare-list, .c-day-cards, .seen) > li:nth-child(5) { --row: 4; }
+:is(.c-rows, .c-compare-list, .c-day-cards, .seen) > li:nth-child(n + 6) { --row: 5; }
+
+.is-reveal-pending .c-day-track b { transform: scale(0); }
+.is-revealed .c-day-track b { transition: transform 500ms var(--ease) calc(var(--reveal-delay, 0ms) + 250ms + var(--row, 0) * 160ms); }
+.c-day-track b:nth-of-type(2) { --row: 1; }
+.c-day-track b:nth-of-type(3) { --row: 2; }
+
+/* Page-load sequence, used once by the hero. */
+@keyframes c-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes c-fade { from { opacity: 0; } }
+@keyframes c-draw { from { stroke-dashoffset: 1; } }
+@keyframes c-slide { from { opacity: 0; transform: translateX(-24px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .is-reveal-pending { opacity: 1; transform: none; }

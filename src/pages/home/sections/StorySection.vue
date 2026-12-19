@@ -19,7 +19,7 @@ const aboutPath = computed(() => buildPagePath('about', (route.meta as Partial<S
     <div class="c-grid">
       <div v-reveal class="c-card c-span-4 fact">
         <span class="c-meta">{{ t('story.survey.meta') }}</span>
-        <span class="c-numeral">{{ t('story.survey.numeral') }}</span>
+        <span v-count class="c-numeral">{{ t('story.survey.numeral') }}</span>
         <h3 class="c-title">{{ t('story.survey.title') }}</h3>
         <p class="c-body fact-body">{{ t('story.survey.body') }}</p>
       </div>

@@ -7,6 +7,7 @@ import { createGoogleAnalytics } from '@/modules/analytics/googleAnalytics'
 import { consentConfig } from '@/modules/consent/config'
 import { createConsentModule } from '@/modules/consent'
 import { vReveal } from '@/composables/vReveal'
+import { vCount } from '@/composables/vCount'
 
 function applyRouteLocale(path: string, meta: Partial<SeoRouteMeta>) {
   const locale = (meta.locale ?? getLocaleFromPath(path)) as AppLocale
@@ -18,6 +19,7 @@ function applyRouteLocale(path: string, meta: Partial<SeoRouteMeta>) {
 export const createApp = ViteSSG(App, { routes, scrollBehavior }, ({ app, router }) => {
   app.use(i18n)
   app.directive('reveal', vReveal)
+  app.directive('count', vCount)
 
   const googleAnalytics = createGoogleAnalytics('G-ZFBCVKM1V1')
   app.use(createConsentModule({

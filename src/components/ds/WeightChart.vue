@@ -100,7 +100,7 @@ const chart = computed(() => {
       <line class="c-chart-grid" :x1="chart.left" :x2="chart.right" :y1="line.y" :y2="line.y" />
       <text class="c-chart-axis" x="0" :y="line.y + 4">{{ line.label }}</text>
     </template>
-    <path class="c-chart-line" :d="chart.path" />
+    <path class="c-chart-line" :d="chart.path" pathLength="1" />
     <circle
       v-for="dot in chart.dots"
       :key="dot.cx"

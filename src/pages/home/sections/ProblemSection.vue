@@ -35,7 +35,7 @@ const week = computed(() => tm('problem.week') as Day[])
         <div class="c-chart-head is-out">
           <div>
             <span class="c-meta">{{ t('problem.measured.meta') }}</span>
-            <div class="c-figure measured-figure">{{ t('problem.measured.figure') }}<small>{{ t('problem.measured.unit') }}</small></div>
+            <div v-count class="c-figure measured-figure">{{ t('problem.measured.figure') }}<small>{{ t('problem.measured.unit') }}</small></div>
           </div>
           <span class="c-meta">{{ t('problem.measured.note') }}</span>
         </div>

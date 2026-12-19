@@ -144,45 +144,49 @@
     ]
   },
   "difference": {
-    "label": "03 · la différence",
+    "label": "03 · notre vision",
     "lead": "Un distributeur compte les croquettes.",
     "strong": "CatSensor mesure le chat.",
     "feeder": {
-      "meta": "Un distributeur connecté",
-      "title": "S'occupe de la nourriture",
-      "items": [
-        "Compte les portions",
-        "Programme les horaires",
-        "Surveille le réservoir"
-      ]
+      "meta": "Un distributeur connecté"
     },
     "catsensor": {
-      "meta": "CatSensor",
-      "title": "S'occupe du chat",
-      "items": [
-        {
-          "text": "Pèse votre chat à chaque repas",
-          "value": "4,62 kg"
-        },
-        {
-          "text": "Suit la tendance de son hydratation (expérimental)",
-          "value": ""
-        },
-        {
-          "text": "Suit la tendance de sa masse musculaire et de sa masse grasse (expérimental)",
-          "value": ""
-        },
-        {
-          "text": "Signale ce qui sort de sa plage habituelle",
-          "value": ""
-        },
-        {
-          "text": "Prépare un rapport pour le vétérinaire",
-          "value": ""
-        }
-      ],
-      "caption": "Valeurs d'exemple"
-    }
+      "meta": "CatSensor"
+    },
+    "tableCaption": "Comparaison entre un distributeur connecté et CatSensor",
+    "criterion": "Critère",
+    "rows": [
+      {
+        "label": "Ce qu'il surveille",
+        "feeder": "La nourriture",
+        "catsensor": "Le chat"
+      },
+      {
+        "label": "Repas",
+        "feeder": "Distribue les portions à heure fixe",
+        "catsensor": "S'intègre à ses repas, sans rien changer"
+      },
+      {
+        "label": "Poids du chat",
+        "feeder": "Non mesuré",
+        "catsensor": "Pesé à chaque repas"
+      },
+      {
+        "label": "Composition corporelle",
+        "feeder": "Non mesurée",
+        "catsensor": "Tendance suivie"
+      },
+      {
+        "label": "Alerte",
+        "feeder": "Réservoir presque vide",
+        "catsensor": "Écart à sa plage habituelle"
+      },
+      {
+        "label": "Pour le vétérinaire",
+        "feeder": "Historique des portions",
+        "catsensor": "Rapport de suivi à exporter"
+      }
+    ]
   },
   "station": {
     "label": "04 · la station",

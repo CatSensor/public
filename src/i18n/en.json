@@ -144,45 +144,49 @@
     ]
   },
   "difference": {
-    "label": "03 · the difference",
+    "label": "03 · our vision",
     "lead": "A feeder counts the kibble.",
     "strong": "CatSensor measures the cat.",
     "feeder": {
-      "meta": "A connected feeder",
-      "title": "Looks after the food",
-      "items": [
-        "Counts portions",
-        "Schedules meals",
-        "Watches the hopper"
-      ]
+      "meta": "A connected feeder"
     },
     "catsensor": {
-      "meta": "CatSensor",
-      "title": "Looks after the cat",
-      "items": [
-        {
-          "text": "Weighs your cat at every meal",
-          "value": "4.62 kg"
-        },
-        {
-          "text": "Follows the trend of its hydration (experimental)",
-          "value": ""
-        },
-        {
-          "text": "Follows the trend of its muscle mass and body fat (experimental)",
-          "value": ""
-        },
-        {
-          "text": "Flags what leaves its usual range",
-          "value": ""
-        },
-        {
-          "text": "Prepares a report for the veterinarian",
-          "value": ""
-        }
-      ],
-      "caption": "Example values"
-    }
+      "meta": "CatSensor"
+    },
+    "tableCaption": "Comparison between a connected feeder and CatSensor",
+    "criterion": "Criterion",
+    "rows": [
+      {
+        "label": "What it watches",
+        "feeder": "The food",
+        "catsensor": "The cat"
+      },
+      {
+        "label": "Meals",
+        "feeder": "Dispenses portions on a schedule",
+        "catsensor": "Fits into its meals, nothing changes"
+      },
+      {
+        "label": "Cat's weight",
+        "feeder": "Not measured",
+        "catsensor": "Weighed at every meal"
+      },
+      {
+        "label": "Body composition",
+        "feeder": "Not measured",
+        "catsensor": "Trend followed"
+      },
+      {
+        "label": "Alert",
+        "feeder": "Hopper almost empty",
+        "catsensor": "Leaves its usual range"
+      },
+      {
+        "label": "For the veterinarian",
+        "feeder": "Portion history",
+        "catsensor": "Exportable monitoring report"
+      }
+    ]
   },
   "station": {
     "label": "04 · the station",
